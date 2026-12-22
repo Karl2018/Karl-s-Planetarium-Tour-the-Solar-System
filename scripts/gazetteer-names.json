@@ -1,0 +1,5 @@
+{
+  "mercury": ["Caloris Planitia", "Rembrandt", "Beethoven", "Rachmaninoff", "Debussy", "Kuiper", "Discovery Rupes"],
+  "venus": ["Maxwell Montes", "Ishtar Terra", "Aphrodite Terra", "Maat Mons", "Beta Regio", "Alpha Regio", "Mead"],
+  "mars": ["Olympus Mons", "Valles Marineris", "Hellas Planitia", "Syrtis Major Planum", "Elysium Mons", "Gale", "Jezero"]
+}

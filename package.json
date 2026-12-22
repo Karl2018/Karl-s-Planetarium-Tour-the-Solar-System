@@ -1,0 +1,29 @@
+{
+  "name": "belfast-night-sky-tour",
+  "version": "1.0.0",
+  "description": "Interactive star map of the sky above Belfast, with a guided tour of the planets.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "data:fetch": "node scripts/fetch-sources.mjs",
+    "data:build": "node scripts/build-data.mjs"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "astronomy-engine": "^2.1.19",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^5.3.1",
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.188.0",
+    "sharp": "^0.35.6",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5",
+    "vitest": "^5.1.2"
+  },
+  "private": true,
+  "type": "module"
+}

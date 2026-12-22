@@ -1,0 +1,218 @@
+{
+  "mercury": {
+    "Caloris Planitia": {
+      "lat": 31.6525,
+      "lon360": 161.9848,
+      "ptLon": 161.9848,
+      "ptLat": 31.6525,
+      "diameterKm": 1500,
+      "type": "Planitia, planitiae",
+      "origin": "&quot;Hot plain&quot;; surface temperature hottest near this position.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/979"
+    },
+    "Rembrandt": {
+      "lat": -32.8916,
+      "lon360": 87.8657,
+      "ptLon": 87.8657,
+      "ptLat": -32.8916,
+      "diameterKm": 716,
+      "type": "Crater, craters",
+      "origin": "Rembrandt Harmenszoon van Rijn; Dutch painter (1606-1669).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14563"
+    },
+    "Beethoven": {
+      "lat": -20.8625,
+      "lon360": 235.7897,
+      "ptLon": -124.2103,
+      "ptLat": -20.8625,
+      "diameterKm": 630,
+      "type": "Crater, craters",
+      "origin": "Ludwig van; German composer of Flemish descent (1770-1827).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/660"
+    },
+    "Rachmaninoff": {
+      "lat": 27.6609,
+      "lon360": 57.3702,
+      "ptLon": 57.3702,
+      "ptLat": 27.6609,
+      "diameterKm": 305,
+      "type": "Crater, craters",
+      "origin": "Sergei V.; Russian composer, pianist, and conductor (1873-1943).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14653"
+    },
+    "Debussy": {
+      "lat": -33.9513,
+      "lon360": 12.5377,
+      "ptLon": 12.5377,
+      "ptLat": -33.9513,
+      "diameterKm": 81,
+      "type": "Crater, craters",
+      "origin": "Achille-Claude; French composer (1862-1918).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14647"
+    },
+    "Kuiper": {
+      "lat": -11.3363,
+      "lon360": 328.6797,
+      "ptLon": -31.3203,
+      "ptLat": -11.3363,
+      "diameterKm": 62,
+      "type": "Crater, craters",
+      "origin": "Gerard P.; Dutch-American astronomer, member of original Mariner Venus-Mercury Imaging Team (1905-1973).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/3140"
+    },
+    "Discovery Rupes": {
+      "lat": -54.7,
+      "lon360": 322.7585,
+      "ptLon": -37.2415,
+      "ptLat": -54.7,
+      "diameterKm": 412,
+      "type": "Rupes, rupēs",
+      "origin": "English; Cook's ship on last voyage to Pacific, 1776-80.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/1548"
+    }
+  },
+  "venus": {
+    "Maxwell Montes": {
+      "lat": 65.2,
+      "lon360": 3.3,
+      "ptLon": 3.3,
+      "ptLat": 65.2,
+      "diameterKm": 797,
+      "type": "Mons, montes",
+      "origin": "James C.; British physicist (1831-1879).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/3766"
+    },
+    "Ishtar Terra": {
+      "lat": 70.4,
+      "lon360": 27.5,
+      "ptLon": 27.5,
+      "ptLat": 70.4,
+      "diameterKm": 5610,
+      "type": "Terra, terrae",
+      "origin": "Babylonian goddess of love.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/2733"
+    },
+    "Aphrodite Terra": {
+      "lat": -5.8,
+      "lon360": 104.8,
+      "ptLon": 104.8,
+      "ptLat": -5.8,
+      "diameterKm": 10000,
+      "type": "Terra, terrae",
+      "origin": "Greek goddess of love.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/317"
+    },
+    "Maat Mons": {
+      "lat": 0.5,
+      "lon360": 194.6,
+      "ptLon": -165.4,
+      "ptLat": 0.5,
+      "diameterKm": 395,
+      "type": "Mons, montes",
+      "origin": "Ancient Egyptian goddess of truth and justice.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/3550"
+    },
+    "Beta Regio": {
+      "lat": 25.3,
+      "lon360": 282.8,
+      "ptLon": -77.2,
+      "ptLat": 25.3,
+      "diameterKm": 2869,
+      "type": "Regio, regiones",
+      "origin": "Second letter in Greek alphabet.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/721"
+    },
+    "Alpha Regio": {
+      "lat": -25.5,
+      "lon360": 0.3,
+      "ptLon": 0.3,
+      "ptLat": -25.5,
+      "diameterKm": 1897,
+      "type": "Regio, regiones",
+      "origin": "First letter in Greek alphabet.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/203"
+    },
+    "Mead": {
+      "lat": 12.5,
+      "lon360": 57.2,
+      "ptLon": 57.2,
+      "ptLat": 12.5,
+      "diameterKm": 270,
+      "type": "Crater, craters",
+      "origin": "Margaret; American anthropologist (1901-1978).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/3787"
+    }
+  },
+  "mars": {
+    "Olympus Mons": {
+      "lat": 18.6528,
+      "lon360": 226.1975,
+      "ptLon": -133.8025,
+      "ptLat": 18.6528,
+      "diameterKm": 610.13,
+      "type": "Mons, montes",
+      "origin": "Classical albedo feature name.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/4453"
+    },
+    "Valles Marineris": {
+      "lat": -14.0059,
+      "lon360": 301.4123,
+      "ptLon": -58.5877,
+      "ptLat": -14.0059,
+      "diameterKm": 3761.2778,
+      "type": "Vallis, valles",
+      "origin": "General name of the system of canyons honoring the scientific team of the Mariner 9 program.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/6288"
+    },
+    "Hellas Planitia": {
+      "lat": -42.4301,
+      "lon360": 70.5025,
+      "ptLon": 70.5025,
+      "ptLat": -42.4301,
+      "diameterKm": 2299.1624,
+      "type": "Planitia, planitiae",
+      "origin": "Classical albedo feature name.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/2432"
+    },
+    "Syrtis Major Planum": {
+      "lat": 9.2007,
+      "lon360": 67.103,
+      "ptLon": 67.103,
+      "ptLat": 9.2007,
+      "diameterKm": 1214.864,
+      "type": "Planum, plana",
+      "origin": "Albedo feature name; changed from Planitia to Planum.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/5796"
+    },
+    "Elysium Mons": {
+      "lat": 25.0232,
+      "lon360": 147.2138,
+      "ptLon": 147.2138,
+      "ptLat": 25.0232,
+      "diameterKm": 401,
+      "type": "Mons, montes",
+      "origin": "Classical albedo feature name.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/1783"
+    },
+    "Gale": {
+      "lat": -5.3672,
+      "lon360": 137.811,
+      "ptLon": 137.811,
+      "ptLat": -5.3672,
+      "diameterKm": 154.084,
+      "type": "Crater, craters",
+      "origin": "Walter F.; Australian astronomer (1865-1945).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/2071"
+    },
+    "Jezero": {
+      "lat": 18.4082,
+      "lon360": 77.6873,
+      "ptLon": 77.6873,
+      "ptLat": 18.4082,
+      "diameterKm": 47.521198,
+      "type": "Crater, craters",
+      "origin": "Town in Bosnia-Herzegovina.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14300"
+    }
+  }
+}

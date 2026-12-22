@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Belfast Night Sky Tour | Interactive Star Map</title>
+  <meta name="description" content="See the real night sky above Belfast right now, with stars, constellations, the Moon and planets, then take a guided 3D tour of the eight planets.">
+  <meta name="theme-color" content="#060a12">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/fonts/fonts.css">
+  <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body data-mode="sky">
+  <a class="skip" href="#time-input">Skip to the date and time controls</a>
+  <canvas id="view" tabindex="0" role="application" aria-label="Night sky above Belfast. Use the arrow keys to look around, plus and minus to zoom, and Enter to select what is in the centre."></canvas>
+  <div id="sky-labels" class="layer" aria-hidden="true"></div>
+
+  <header class="top">
+    <div class="title">
+      <h1>Belfast Night Sky</h1>
+      <p id="status">Loading the sky&hellip;</p>
+    </div>
+    <nav class="top-actions" id="top-actions" aria-label="Main"></nav>
+  </header>
+
+  <main>
+    <div id="notice" class="notice" hidden></div>
+    <aside id="panel" class="panel" aria-label="Details" tabindex="-1" hidden></aside>
+    <section id="sky-bar" class="bar" aria-label="Sky controls"></section>
+  </main>
+
+  <p id="live" class="sr-only" role="status" aria-live="polite"></p>
+
+  <div id="fallback" class="fallback" hidden>
+    <h2>This page needs WebGL to draw the sky</h2>
+    <p>Your browser has 3D graphics turned off or does not support them. Try turning on hardware acceleration in your browser settings, updating the browser, or opening this page on another device.</p>
+  </div>
+  <noscript><div class="fallback"><h2>This page needs JavaScript to draw the sky</h2><p>Turn on JavaScript and reload the page.</p></div></noscript>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

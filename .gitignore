@@ -1,0 +1,9 @@
+node_modules/
+dist/
+raw/
+# generated from src/data by scripts/build-pages.mjs
+public/planets/
+public/credits/
+public/sitemap.xml
+public/robots.txt
+test-results/
