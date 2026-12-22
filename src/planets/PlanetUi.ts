@@ -49,6 +49,7 @@ export class PlanetUi {
         h('h3', {}, 'In numbers'),
         h('dl', { class: 'facts' }, ...p.figures.flatMap((f) => [h('dt', {}, f.label), h('dd', {}, f.value)])),
         h('p', { class: 'note' }, 'Figures: ', h('a', { href: p.physical.source, target: '_blank', rel: 'noopener' }, 'NASA fact sheet'), ' and ', h('a', { href: p.facts[0].source, target: '_blank', rel: 'noopener' }, 'NASA Science'), '.'),
+        h('p', { class: 'note' }, h('a', { href: `./planets/${planet}/` }, `${p.name} guide page`)),
         h('h3', {}, 'About this map'),
         h('p', { class: 'note', id: 'map-note' })),
     );

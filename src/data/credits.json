@@ -1,0 +1,176 @@
+{
+  "intro": "Everything here is stored with the site. NASA, USGS and the other sources listed do not endorse this site.",
+  "groups": [
+    {
+      "title": "Planet and Moon maps",
+      "items": [
+        {
+          "name": "Mercury, MESSENGER global mosaic (BDR)",
+          "use": "Mercury globe and map.",
+          "credit": "NASA / Johns Hopkins University Applied Physics Laboratory / Carnegie Institution of Washington, served by USGS Astrogeology",
+          "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/mercury/mercury_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1",
+          "licence": "NASA media, generally not subject to copyright in the US",
+          "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "changes": "resized and converted to WebP, brightened evenly."
+        },
+        {
+          "name": "Venus, Magellan radar mosaic (C3-MDIR, colourised)",
+          "use": "Venus radar globe and map.",
+          "credit": "NASA / JPL / USGS Astrogeology",
+          "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/venus/venus_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1",
+          "licence": "Public domain (USGS lists the Magellan C3-MDIR data as public domain)",
+          "licenceUrl": "https://astrogeology.usgs.gov/search/map/venus_magellan_global_c3_mdir_colorized_topographic_mosaic_6600m",
+          "changes": "resized and converted to WebP."
+        },
+        {
+          "name": "Earth, MODIS mosaic",
+          "use": "Earth globe and map.",
+          "credit": "NASA MODIS, served by USGS Astrogeology",
+          "url": "https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/earth/earth_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1",
+          "licence": "NASA media, generally not subject to copyright in the US",
+          "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "changes": "resized and converted to WebP."
+        },
+        {
+          "name": "Mars, Viking MDIM 2.1 colourised mosaic",
+          "use": "Mars globe and map.",
+          "credit": "NASA / USGS Astrogeology",
+          "url": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+          "licence": "Public domain",
+          "licenceUrl": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m",
+          "changes": "resized and converted to WebP."
+        },
+        {
+          "name": "Jupiter, Cassini cylindrical map (PIA07782)",
+          "use": "Jupiter globe and map.",
+          "credit": "NASA / JPL / Space Science Institute, served by USGS Astrogeology",
+          "url": "https://science.nasa.gov/photojournal/cassinis-best-maps-of-jupiter-cylindrical-map/",
+          "licence": "NASA media, generally not subject to copyright in the US",
+          "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
+          "changes": "resized and converted to WebP."
+        },
+        {
+          "name": "Moon, LRO Wide Angle Camera mosaic",
+          "use": "The Moon in the Belfast sky.",
+          "credit": "NASA / GSFC / Arizona State University",
+          "url": "https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m",
+          "licence": "Public domain, please cite authors",
+          "licenceUrl": "https://astrogeology.usgs.gov/search/map/moon_lro_lroc_wac_global_morphology_mosaic_100m",
+          "changes": "resized and converted to WebP."
+        },
+        {
+          "name": "Venus atmosphere, Saturn, Saturn's rings, Uranus and Neptune textures",
+          "use": "Venus cloud view, Saturn and its rings, Uranus and Neptune. These are artist-made maps based on NASA imagery, not photographic mosaics, and the site labels them that way.",
+          "credit": "Solar System Scope (INOVE)",
+          "url": "https://www.solarsystemscope.com/textures/",
+          "licence": "CC BY 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "changes": "resized and converted to WebP; the ring image was reduced to a strip."
+        }
+      ]
+    },
+    {
+      "title": "Sky data",
+      "items": [
+        {
+          "name": "HYG star database v4.1",
+          "use": "Star positions, brightness, colours, names and distances.",
+          "credit": "David Nash, The Astronomy Nexus",
+          "url": "https://codeberg.org/astronexus/hyg",
+          "licence": "CC BY-SA 4.0",
+          "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+          "changes": "kept stars to magnitude 6.5 and selected columns. The adapted file, src/data/stars.json, is shared under the same licence."
+        },
+        {
+          "name": "d3-celestial",
+          "use": "Constellation lines, names and label positions.",
+          "credit": "Copyright 2015 Olaf Frohn",
+          "url": "https://github.com/ofrohn/d3-celestial",
+          "licence": "BSD 3-Clause",
+          "licenceUrl": "https://github.com/ofrohn/d3-celestial/blob/master/LICENSE",
+          "changes": "combined into one file."
+        }
+      ]
+    },
+    {
+      "title": "Places",
+      "items": [
+        {
+          "name": "Gazetteer of Planetary Nomenclature",
+          "use": "Names, coordinates and sizes of features on Mercury, Venus and Mars.",
+          "credit": "International Astronomical Union Working Group for Planetary System Nomenclature / USGS Astrogeology / NASA",
+          "url": "https://planetarynames.wr.usgs.gov/",
+          "licence": "Public domain (from the data file's metadata)",
+          "licenceUrl": "https://planetarynames.wr.usgs.gov/GIS_Downloads",
+          "changes": "longitudes converted from 0 to 360 east to -180 to 180 east."
+        },
+        {
+          "name": "Natural Earth",
+          "use": "Coordinates and heights of places on Earth.",
+          "credit": "Made with Natural Earth",
+          "url": "https://www.naturalearthdata.com/",
+          "licence": "Public domain",
+          "licenceUrl": "https://github.com/nvkelso/natural-earth-vector/blob/master/LICENSE.md"
+        }
+      ]
+    },
+    {
+      "title": "Facts and reference values",
+      "items": [
+        {
+          "name": "NASA planetary fact sheets",
+          "use": "Sizes, distances, rotation and axial tilts.",
+          "credit": "Dr David R. Williams, NASA Goddard Space Flight Center",
+          "url": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/",
+          "licence": "Facts, cited as a source",
+          "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        {
+          "name": "NASA Science planet pages",
+          "use": "Key facts and surprising details. Each has its own source link.",
+          "credit": "NASA",
+          "url": "https://science.nasa.gov/solar-system/",
+          "licence": "Facts, cited as a source",
+          "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        },
+        {
+          "name": "JPL Horizons",
+          "use": "Reference positions used to test the sky calculations.",
+          "credit": "NASA / JPL-Caltech",
+          "url": "https://ssd.jpl.nasa.gov/horizons/",
+          "licence": "Reference values, cited as a source",
+          "licenceUrl": "https://www.nasa.gov/nasa-brand-center/images-and-media/"
+        }
+      ]
+    },
+    {
+      "title": "Software and type",
+      "items": [
+        {
+          "name": "Three.js",
+          "use": "3D graphics.",
+          "credit": "Three.js authors",
+          "url": "https://threejs.org/",
+          "licence": "MIT",
+          "licenceUrl": "https://github.com/mrdoob/three.js/blob/dev/LICENSE"
+        },
+        {
+          "name": "Astronomy Engine",
+          "use": "Positions of the Sun, Moon and planets.",
+          "credit": "Don Cross",
+          "url": "https://github.com/cosinekitty/astronomy",
+          "licence": "MIT",
+          "licenceUrl": "https://github.com/cosinekitty/astronomy/blob/master/LICENSE"
+        },
+        {
+          "name": "Hanken Grotesk",
+          "use": "Typeface.",
+          "credit": "The Hanken Grotesk Project Authors",
+          "url": "https://github.com/marcologous/hanken-grotesk",
+          "licence": "SIL Open Font License 1.1",
+          "licenceUrl": "https://openfontlicense.org/"
+        }
+      ]
+    }
+  ]
+}

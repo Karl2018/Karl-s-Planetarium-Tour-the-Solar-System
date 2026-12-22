@@ -58,6 +58,8 @@ export class MapView {
 
   private get freeWidth() { return this.width - this.inset.right; }
   private get freeHeight() { return this.height - this.inset.bottom; }
+  /** Middle of the space between the title and the controls. */
+  private get midY() { return this.freeHeight / 2 + 30; }
   /** Zoomed right out, the map fits the free area. */
   private get minSize() { return Math.min(this.freeWidth, (this.freeHeight - 84) * 2); }
 
@@ -71,10 +73,10 @@ export class MapView {
   private settle() {
     this.size = Math.max(this.minSize, Math.min(this.size, 4096 * 3));
     this.u = ((this.u % 1) + 1) % 1;
-    const half = Math.min(0.5, this.freeHeight / this.size);
-    // Allow a little movement past the poles so that they can clear the title.
-    const slack = 90 / this.size;
-    this.v = half >= 0.5 ? 0.5 - 0.3 * slack : Math.max(half - 2 * slack, Math.min(1 - half + slack, this.v));
+    // Stop at the poles, leaving them clear of the title and the controls.
+    const top = (this.midY - 96) / (this.size / 2);
+    const bottom = 1 - (this.freeHeight - 20 - this.midY) / (this.size / 2);
+    this.v = top > bottom ? 0.5 : Math.max(top, Math.min(bottom, this.v));
     this.dirty = true;
     this.report();
   }
@@ -89,7 +91,7 @@ export class MapView {
   }
 
   private toMap(x: number, y: number) {
-    return { u: this.u + (x - this.freeWidth / 2) / this.size, v: this.v + (y - this.freeHeight / 2) / (this.size / 2) };
+    return { u: this.u + (x - this.freeWidth / 2) / this.size, v: this.v + (y - this.midY) / (this.size / 2) };
   }
 
   /** Where a place is on screen, choosing the copy of the map nearest the centre. */
@@ -98,7 +100,7 @@ export class MapView {
     let du = p.u - this.u;
     du -= Math.round(du);
     const x = this.freeWidth / 2 + du * this.size;
-    const y = this.freeHeight / 2 + (p.v - this.v) * (this.size / 2);
+    const y = this.midY + (p.v - this.v) * (this.size / 2);
     return { x, y, visible: x > 0 && x < this.width && y > 0 && y < this.height };
   }
 
@@ -132,7 +134,7 @@ export class MapView {
     ctx.fillRect(0, 0, this.width, this.height);
     if (!image) return;
     const h2 = this.size / 2;
-    const top = this.freeHeight / 2 - this.v * h2;
+    const top = this.midY - this.v * h2;
     let left = this.freeWidth / 2 - this.u * this.size;
     left -= Math.ceil(left / this.size) * this.size;
     for (let x = left; x < this.width; x += this.size) ctx.drawImage(image, x, top, this.size + 0.5, h2);
@@ -156,7 +158,7 @@ export class MapView {
   }
 
   private report() {
-    const at = this.pointer ?? { x: this.freeWidth / 2, y: this.freeHeight / 2 };
+    const at = this.pointer ?? { x: this.freeWidth / 2, y: this.midY };
     const { u, v } = this.toMap(at.x, at.y);
     const where = this.pointer ? 'Pointer' : 'Centre';
     if (v < 0 || v > 1) { this.readout.textContent = 'Off the map'; return; }

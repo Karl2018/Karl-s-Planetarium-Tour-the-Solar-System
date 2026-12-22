@@ -5,6 +5,18 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Belfast Night Sky Tour | Interactive Star Map</title>
   <meta name="description" content="See the real night sky above Belfast right now, with stars, constellations, the Moon and planets, then take a guided 3D tour of the eight planets.">
+  <link rel="canonical" href="%SITE_URL%/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Belfast Night Sky Tour">
+  <meta property="og:title" content="Belfast Night Sky Tour | Interactive Star Map">
+  <meta property="og:description" content="See the real night sky above Belfast right now, then take a guided 3D tour of the eight planets.">
+  <meta property="og:url" content="%SITE_URL%/">
+  <meta property="og:image" content="%SITE_URL%/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The night sky above Belfast with the Moon in Taurus and constellation lines">
+  <meta property="og:locale" content="en_GB">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="theme-color" content="#060a12">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/hanken-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +32,7 @@
 
   <header class="top">
     <div class="title">
-      <h1>Belfast Night Sky</h1>
+      <h1>Belfast Night Sky Tour</h1>
       <p id="status">Loading the sky&hellip;</p>
     </div>
     <nav class="top-actions" id="top-actions" aria-label="Main"></nav>
@@ -30,6 +42,8 @@
     <div id="notice" class="notice" hidden></div>
     <aside id="panel" class="panel" aria-label="Details" tabindex="-1" hidden></aside>
     <section id="sky-bar" class="bar" aria-label="Sky controls"></section>
+
+    <nav class="site-links" aria-label="More"><a href="./planets/">Planet guides</a><a href="./credits/">Credits</a></nav>
 
     <aside id="facts" class="panel facts-panel" aria-labelledby="planet-name"></aside>
     <section id="planet-bar" class="bar" aria-label="Planet controls">
@@ -49,8 +63,10 @@
   <div id="fallback" class="fallback" hidden>
     <h2>This page needs WebGL to draw the sky</h2>
     <p>Your browser has 3D graphics turned off or does not support them. Try turning on hardware acceleration in your browser settings, updating the browser, or opening this page on another device.</p>
+    <p>You can still read about each planet:</p>
+    <ul><li><a href="./planets/mercury/">Mercury</a></li><li><a href="./planets/venus/">Venus</a></li><li><a href="./planets/earth/">Earth</a></li><li><a href="./planets/mars/">Mars</a></li><li><a href="./planets/jupiter/">Jupiter</a></li><li><a href="./planets/saturn/">Saturn</a></li><li><a href="./planets/uranus/">Uranus</a></li><li><a href="./planets/neptune/">Neptune</a></li></ul>
   </div>
-  <noscript><div class="fallback"><h2>This page needs JavaScript to draw the sky</h2><p>Turn on JavaScript and reload the page.</p></div></noscript>
+  <noscript><div class="fallback"><h2>This page needs JavaScript to draw the sky</h2><p>Turn on JavaScript and reload the page. You can still read about each planet:</p><ul><li><a href="./planets/mercury/">Mercury</a></li><li><a href="./planets/venus/">Venus</a></li><li><a href="./planets/earth/">Earth</a></li><li><a href="./planets/mars/">Mars</a></li><li><a href="./planets/jupiter/">Jupiter</a></li><li><a href="./planets/saturn/">Saturn</a></li><li><a href="./planets/uranus/">Uranus</a></li><li><a href="./planets/neptune/">Neptune</a></li></ul></div></noscript>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

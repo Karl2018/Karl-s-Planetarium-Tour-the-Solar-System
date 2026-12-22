@@ -178,6 +178,7 @@ export class SkyUi {
       h('ul', { class: 'rows' }, ...bodies.map(({ b }) => row(b, { kind: 'body', body: b }))),
       h('h3', {}, 'Bright stars up now'),
       h('ul', { class: 'rows' }, ...stars.map(({ s, index }) => row(s[4], { kind: 'star', index }))),
+      h('p', { class: 'note', style: 'margin-top:14px' }, h('a', { href: './planets/' }, 'Planet guides'), ' \u00b7 ', h('a', { href: './credits/' }, 'Credits')),
     ]);
   }
 }

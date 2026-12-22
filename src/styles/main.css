@@ -69,7 +69,7 @@ button.icon { padding: 0; width: 44px; flex: none; }
   display: flex; gap: 8px; padding: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); max-width: calc(100vw - 16px);
 }
 .bar .group { display: flex; gap: 6px; align-items: center; }
-.bar .group + .group { border-left: 1px solid var(--line); padding-left: 8px; }
+.bar .group:not([hidden]) + .group { border-left: 1px solid var(--line); padding-left: 8px; }
 input[type="datetime-local"] {
   font: inherit; font-variant-numeric: tabular-nums; color: var(--text); background: rgb(3 7 14 / 0.6); border: 1px solid var(--line); border-radius: 9px; min-height: 44px; padding: 0 10px; min-width: 0;
 }
@@ -108,7 +108,7 @@ input[type="datetime-local"] {
 @media (max-width: 760px) {
   .bar { flex-direction: column; width: calc(100vw - 16px); bottom: calc(8px + env(safe-area-inset-bottom)); }
   .bar .group { justify-content: space-between; }
-  .bar .group + .group { border-left: 0; padding-left: 0; }
+  .bar .group:not([hidden]) + .group { border-left: 0; padding-left: 0; }
   .bar .group > * { flex: 1 1 auto; padding-inline: 8px; }
   .bar .group > .icon { flex: 0 0 44px; padding: 0; }
   .notice { bottom: calc(128px + env(safe-area-inset-bottom)); flex-wrap: wrap; width: calc(100vw - 16px); padding: 12px 14px; gap: 10px; }
@@ -198,3 +198,15 @@ body[data-lift] :is(#facts, #planet-bar, #map-label) { display: none; }
   body[data-mode="planet"] .top-actions .primary { display: none; }
 }
 body[data-lift] .top-actions .primary { display: none; }
+
+.site-links { position: fixed; z-index: 9; left: var(--gap); bottom: calc(var(--gap) * 0.8 + 18px); display: flex; gap: 18px; font-size: 0.92rem; }
+.site-links a { color: var(--soft); text-shadow: 0 0 6px #000; padding: 6px 0; }
+body:not([data-mode="sky"]) .site-links { display: none; }
+/* Phones and narrow windows: the same links are at the end of the Find panel. */
+@media (max-width: 1080px) { .site-links { display: none; } }
+/* Keep messages, and their buttons, clear of the facts panel. */
+body[data-mode="planet"] .notice { z-index: 21; left: var(--gap); transform: none; max-width: min(640px, calc(100vw - 370px - 3 * var(--gap))); }
+@media (max-width: 760px) {
+  body[data-mode="planet"] .notice { left: 8px; max-width: none; bottom: calc(var(--covered, 50dvh) + 10px); }
+  .map-label { top: 104px; }
+}
