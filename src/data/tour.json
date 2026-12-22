@@ -1,5 +1,5 @@
 {
-  "secondsPerStop": 24,
+  "secondsPerStop": 28,
   "liftOff": "Leaving Belfast. From up here the whole city fits under your fingertip.",
   "stops": [
     { "planet": "mercury", "caption": "Our first stop is the smallest planet, a cratered world that races around the Sun." },

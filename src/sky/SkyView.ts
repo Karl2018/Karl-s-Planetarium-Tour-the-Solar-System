@@ -313,6 +313,9 @@ export class SkyView {
     this.flight = { from: [this.azimuth, this.altitude], to: [this.azimuth + turn, alt], t: reducedMotion.matches ? 1 : 0 };
   }
 
+  /** Tip the view straight up, as the tour leaves the ground. */
+  lookUp() { this.flight = { from: [this.azimuth, this.altitude], to: [this.azimuth, 89], t: 0 }; }
+
   private toScreen(v: [number, number, number]) {
     this.tmp.set(...v).multiplyScalar(R).project(this.camera);
     return { x: ((this.tmp.x + 1) / 2) * this.width, y: ((1 - this.tmp.y) / 2) * this.height, front: this.tmp.z < 1 };

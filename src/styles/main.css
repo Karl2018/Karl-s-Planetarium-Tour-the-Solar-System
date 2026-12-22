@@ -43,7 +43,7 @@ a { color: var(--copper); }
 
 /* --- frame --- */
 .top {
-  position: fixed; inset: 0 0 auto; z-index: 10; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+  position: fixed; inset: 0 0 auto; z-index: 25; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
   padding: calc(var(--gap) * 0.8 + env(safe-area-inset-top)) var(--gap) 40px; pointer-events: none;
   background: linear-gradient(rgb(3 6 12 / 0.7), transparent);
 }
@@ -184,3 +184,17 @@ body:not([data-view="map"]) #map-holder, body[data-mode="sky"] #map-holder { dis
 .readout { position: fixed; z-index: 4; left: var(--gap); top: 130px; background: var(--panel); border-radius: 8px; padding: 4px 11px; font-size: 0.92rem; font-variant-numeric: tabular-nums; pointer-events: none; }
 body[data-view="map"] .map-label { background: rgb(11 18 30 / 0.92); }
 @media (max-width: 760px) { .readout { top: auto; bottom: calc(var(--covered, 50dvh) + 10px); font-size: 0.85rem; } }
+
+/* --- tour --- */
+.bar .tour { position: relative; }
+.bar .tour .icon { font-size: 1.5rem; line-height: 1; padding-bottom: 4px; }
+.count { color: var(--soft); font-size: 0.92rem; font-variant-numeric: tabular-nums; padding-inline: 6px; white-space: nowrap; text-align: center; }
+.meter { position: absolute; left: 0; right: 8px; bottom: -6px; height: 2px; background: var(--copper); transform-origin: left; transform: scaleX(0); }
+.lift-caption { position: fixed; z-index: 4; left: 50%; bottom: 14vh; transform: translateX(-50%); width: min(34ch, 86vw); text-align: center; font-size: clamp(1.2rem, 2.6vw, 1.6rem); line-height: 1.35; text-wrap: balance; text-shadow: 0 0 12px #000; }
+body:not([data-lift]) .lift-caption { display: none; }
+body[data-lift] :is(#facts, #planet-bar, #map-label) { display: none; }
+@media (max-width: 760px) {
+  .bar .tour > .count, .bar .tour > .meter { flex: none; padding: 0 4px; }
+  body[data-mode="planet"] .top-actions .primary { display: none; }
+}
+body[data-lift] .top-actions .primary { display: none; }

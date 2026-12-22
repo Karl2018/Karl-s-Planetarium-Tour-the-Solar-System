@@ -7,6 +7,7 @@ import { PlanetUi } from './planets/PlanetUi';
 import { isPlanet, isGasOrIce, LAYERS, planetFacts, type Feature, type MapLayer, type PlanetId } from './planets/config';
 import { asset, loadBlob, textureUrl } from './planets/textures';
 import { MapView } from './map/MapView';
+import { STOPS, Tour } from './tour/Tour';
 import { attachGestures } from './ui/gestures';
 import { closePanel } from './ui/panel';
 import { planetMenu } from './ui/menu';
@@ -14,7 +15,7 @@ import { $, announce, h, reducedMotion } from './ui/dom';
 
 const SCALE_NOTE = 'Sizes and distances are compressed, not to scale';
 const MAP_NOTE = 'Flat maps stretch the areas near the poles';
-const caption = (id: PlanetId) => tourData.stops.find((s) => s.planet === id)!.caption;
+const caption = (id: PlanetId) => STOPS.find((s) => s.planet === id)!.caption;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export class App {
@@ -25,6 +26,11 @@ export class App {
   private ui: PlanetUi;
   private request = 0;
   private map = new MapView($('map-holder'), () => this.userTouched());
+  private tour: Tour;
+  /** Changes whenever the visitor starts, leaves or redirects, to cancel a lift-off in progress. */
+  private journey = 0;
+  private loading = false;
+  private startButton = h('button', { class: 'primary', onclick: () => this.startTour() }, 'Start tour');
   private skyButton = h('button', { onclick: () => this.showSky() }, 'Belfast sky');
 
   constructor(private renderer: THREE.WebGLRenderer, stars: Star[]) {
@@ -41,7 +47,19 @@ export class App {
       feature: (f) => { this.userTouched(); this.openFeature(f); },
     });
 
-    $('top-actions').append(planetMenu(() => (this.mode === 'sky' ? null : this.ui.planet), (id) => this.jump(id)), this.skyButton);
+    this.tour = new Tour({
+      visit: (id) => { this.setView('globe'); this.arrive(id, true); },
+      recentre: () => {
+        this.setView('globe');
+        this.ui.select(null);
+        this.space.spinning = true;
+        this.space.goTo(this.ui.planet, true);
+      },
+      settled: () => !this.space.flying && !this.loading,
+      exit: () => this.showSky(),
+    });
+
+    $('top-actions').append(planetMenu(() => (this.mode === 'sky' ? null : this.ui.planet), (id) => this.jump(id)), this.skyButton, this.startButton);
 
     attachGestures(renderer.domElement, {
       drag: (dx, dy) => {
@@ -56,6 +74,8 @@ export class App {
       },
       tap: (x, y) => { if (this.mode === 'sky') this.skyUi.select(this.sky.pick(x, y)); },
     });
+    // Someone scrolling the facts is still reading, so do not move on.
+    for (const type of ['wheel', 'touchmove']) $('facts').addEventListener(type, () => this.tour.pause(), { passive: true });
     addEventListener('resize', () => this.resize());
     addEventListener('layoutchange', () => this.measure());
     this.resize();
@@ -85,7 +105,7 @@ export class App {
     this.skyUi.active = mode === 'sky';
     $('notice').hidden = true;
     $('notice').dataset.kind = '';
-    this.skyButton.hidden = mode === 'sky';
+    this.refreshHeader();
     this.renderer.domElement.setAttribute('aria-label', mode === 'sky'
       ? 'Night sky above Belfast. Use the arrow keys to look around, plus and minus to zoom, and Enter to select what is in the centre.'
       : '3D planet. Use the arrow keys to turn it, and plus and minus to zoom.');
@@ -93,6 +113,57 @@ export class App {
       closePanel();
       $('status').textContent = this.ui.view === 'map' ? MAP_NOTE : SCALE_NOTE;
     }
+  }
+
+  private refreshHeader() {
+    this.skyButton.hidden = this.mode === 'sky' || this.tour.active;
+    this.startButton.hidden = this.tour.active;
+  }
+
+  // --- tour -----------------------------------------------------------------
+
+  private async startTour() {
+    const journey = ++this.journey;
+    const cancelled = () => journey !== this.journey;
+    this.startButton.disabled = true;
+    try {
+      if (this.mode === 'sky') {
+        closePanel();
+        if (!reducedMotion.matches) { this.sky.lookUp(); await wait(900); }
+      }
+      if (cancelled()) return;
+      await this.fade(() => {
+        if (cancelled()) return;
+        document.body.dataset.lift = '';
+        this.ui.view = 'globe';
+        document.body.dataset.view = 'globe';
+        this.ui.show('earth', LAYERS.earth[0], caption('earth'));
+        this.setMode('planet');
+        this.space.setInset(0, 0);
+        this.space.goTo('earth', false);
+      });
+      if (cancelled()) return;
+      $('lift-caption').textContent = tourData.liftOff;
+      announce(tourData.liftOff);
+      await this.setLayer(LAYERS.earth[0]);
+      if (cancelled()) return;
+      this.space.liftOff(() => {
+        if (cancelled()) return;
+        delete document.body.dataset.lift;
+        this.tour.begin();
+        this.refreshHeader();
+        this.measure();
+      });
+    } finally {
+      this.startButton.disabled = false;
+    }
+  }
+
+  private endTour() {
+    this.journey++;
+    delete document.body.dataset.lift;
+    this.tour.stop();
+    this.refreshHeader();
   }
 
   private async fade(change: () => void) {
@@ -105,6 +176,7 @@ export class App {
 
   private showSky() {
     this.request++;
+    this.endTour();
     this.ui.progress(null);
     this.setUrl(null);
     this.fade(() => { this.setMode('sky'); this.skyUi.setTime(this.skyUi.live ? new Date() : this.sky.date, this.skyUi.live); });
@@ -117,9 +189,14 @@ export class App {
     else { this.setMode('planet'); this.arrive(id, false); }
   }
 
-  private jump(id: PlanetId) { this.explore(id); }
+  /** From the planet menu: moves the tour if one is running. */
+  private jump(id: PlanetId) {
+    if (this.tour.active) return this.tour.go(STOPS.findIndex((s) => s.planet === id));
+    this.endTour();
+    this.explore(id);
+  }
 
-  private userTouched() { /* the tour hooks in here */ }
+  private userTouched() { this.tour.takeOver(); }
 
   // --- planets --------------------------------------------------------------
 
@@ -132,7 +209,8 @@ export class App {
     if (this.ui.view === 'map') this.map.reset();
     this.setUrl(id);
     announce(`${planetFacts(id).name}. ${caption(id)}`);
-    return this.setLayer(LAYERS[id][0]);
+    const next = STOPS[STOPS.findIndex((s) => s.planet === id) + 1];
+    return this.setLayer(LAYERS[id][0]).then(() => { if (this.tour.active && next) this.space.preload(next.planet); });
   }
 
   private async setLayer(layer: MapLayer) {
@@ -142,6 +220,7 @@ export class App {
     this.ui.renderBar();
     if (!layer.markers) this.ui.select(null);
     const current = () => ticket === this.request;
+    this.loading = true;
     // Only show the progress box if loading takes long enough to notice.
     let fraction = 0;
     const timer = setTimeout(() => current() && this.ui.progress(fraction), 180);
@@ -158,7 +237,7 @@ export class App {
       if (current()) this.ui.failed(() => this.setLayer(layer));
     } finally {
       clearTimeout(timer);
-      if (current()) this.ui.progress(null);
+      if (current()) { this.ui.progress(null); this.loading = false; }
     }
   }
 
@@ -201,7 +280,7 @@ export class App {
 
   /** Tell the 3D view which part of the screen the panel covers. */
   private measure() {
-    if (this.mode !== 'planet') return;
+    if (this.mode !== 'planet' || 'lift' in document.body.dataset) return;
     document.body.style.setProperty('--bar', `${$('planet-bar').offsetHeight}px`);
     const r = $('facts').getBoundingClientRect();
     document.body.style.setProperty('--covered', `${Math.round(innerHeight - r.top)}px`);
@@ -225,8 +304,9 @@ export class App {
       return;
     }
     this.space.update(dt, this.renderer.getPixelRatio());
+    this.tour.update(dt);
     this.renderer.render(this.space.scene, this.space.camera);
-    const ready = !this.space.flying || this.ui.selected;
+    const ready = !('lift' in document.body.dataset) && (!this.space.flying || this.ui.selected);
     this.ui.placeMarkers((f) => {
       const p = this.space.project(f.lon, f.lat);
       return { ...p, visible: p.visible && !!ready };
