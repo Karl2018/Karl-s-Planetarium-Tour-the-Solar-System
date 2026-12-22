@@ -4,14 +4,16 @@ import { SkyView, type Star } from './sky/SkyView';
 import { SkyUi } from './sky/SkyUi';
 import { SpaceView } from './planets/SpaceView';
 import { PlanetUi } from './planets/PlanetUi';
-import { isPlanet, LAYERS, planetFacts, type Feature, type MapLayer, type PlanetId } from './planets/config';
-import { asset } from './planets/textures';
+import { isPlanet, isGasOrIce, LAYERS, planetFacts, type Feature, type MapLayer, type PlanetId } from './planets/config';
+import { asset, loadBlob, textureUrl } from './planets/textures';
+import { MapView } from './map/MapView';
 import { attachGestures } from './ui/gestures';
 import { closePanel } from './ui/panel';
 import { planetMenu } from './ui/menu';
 import { $, announce, h, reducedMotion } from './ui/dom';
 
 const SCALE_NOTE = 'Sizes and distances are compressed, not to scale';
+const MAP_NOTE = 'Flat maps stretch the areas near the poles';
 const caption = (id: PlanetId) => tourData.stops.find((s) => s.planet === id)!.caption;
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
@@ -22,6 +24,7 @@ export class App {
   private space: SpaceView;
   private ui: PlanetUi;
   private request = 0;
+  private map = new MapView($('map-holder'), () => this.userTouched());
   private skyButton = h('button', { onclick: () => this.showSky() }, 'Belfast sky');
 
   constructor(private renderer: THREE.WebGLRenderer, stars: Star[]) {
@@ -61,7 +64,10 @@ export class App {
 
     const query = new URLSearchParams(location.search);
     const planet = query.get('planet');
-    if (isPlanet(planet)) this.explore(planet, false);
+    if (isPlanet(planet)) {
+      this.explore(planet, false);
+      if (query.get('view') === 'map') this.setView('map');
+    }
 
     let last = performance.now();
     renderer.setAnimationLoop((now) => {
@@ -85,7 +91,7 @@ export class App {
       : '3D planet. Use the arrow keys to turn it, and plus and minus to zoom.');
     if (mode === 'planet') {
       closePanel();
-      $('status').textContent = SCALE_NOTE;
+      $('status').textContent = this.ui.view === 'map' ? MAP_NOTE : SCALE_NOTE;
     }
   }
 
@@ -120,8 +126,10 @@ export class App {
   private arrive(id: PlanetId, fly: boolean) {
     this.ui.show(id, LAYERS[id][0], caption(id));
     this.space.spinning = true;
+    this.map.cloudMap = isGasOrIce(id);
     this.measure();
     this.space.goTo(id, fly);
+    if (this.ui.view === 'map') this.map.reset();
     this.setUrl(id);
     announce(`${planetFacts(id).name}. ${caption(id)}`);
     return this.setLayer(LAYERS[id][0]);
@@ -138,7 +146,13 @@ export class App {
     let fraction = 0;
     const timer = setTimeout(() => current() && this.ui.progress(fraction), 180);
     try {
-      await this.space.setLayer(id, layer, (f) => { fraction = f; if (current() && !$('loading').hidden) this.ui.progress(f); });
+      const progress = (f: number) => { fraction = f; if (current() && !$('loading').hidden) this.ui.progress(f); };
+      if (this.ui.view === 'map') {
+        const blob = await loadBlob(textureUrl(layer), progress);
+        if (current()) await this.map.setImage(blob);
+      } else {
+        await this.space.setLayer(id, layer, progress);
+      }
     } catch (e) {
       console.error(e);
       if (current()) this.ui.failed(() => this.setLayer(layer));
@@ -149,8 +163,16 @@ export class App {
   }
 
   private setView(view: 'globe' | 'map') {
+    if (this.ui.view === view) return;
     this.ui.view = view;
-    this.ui.renderBar();
+    document.body.dataset.view = view;
+    this.measure();
+    $('status').textContent = view === 'map' ? MAP_NOTE : SCALE_NOTE;
+    if (view === 'map') this.map.reset();
+    else this.map.setImage(null); // free the memory
+    this.setUrl(this.ui.planet);
+    announce(view === 'map' ? 'Flat map' : 'Globe');
+    this.setLayer(this.ui.layer);
   }
 
   private openFeature(f: Feature) {
@@ -158,13 +180,14 @@ export class App {
     this.ui.select(f);
     this.space.spinning = false;
     this.space.face(f.lon, f.lat);
+    if (this.ui.view === 'map') this.map.face(f.lon, f.lat);
   }
 
   // --- layout and drawing ---------------------------------------------------
 
   private setUrl(planet: PlanetId | null) {
     const url = new URL(location.href);
-    url.search = planet ? `?planet=${planet}` : '';
+    url.search = planet ? `?planet=${planet}${this.ui.view === 'map' ? '&view=map' : ''}` : '';
     history.replaceState(null, '', url);
   }
 
@@ -179,16 +202,26 @@ export class App {
   /** Tell the 3D view which part of the screen the panel covers. */
   private measure() {
     if (this.mode !== 'planet') return;
+    document.body.style.setProperty('--bar', `${$('planet-bar').offsetHeight}px`);
     const r = $('facts').getBoundingClientRect();
+    document.body.style.setProperty('--covered', `${Math.round(innerHeight - r.top)}px`);
     const folded = document.querySelector('#facts .fold')?.getAttribute('aria-expanded') === 'false';
-    if (innerWidth <= 760) this.space.setInset(0, innerHeight - r.top);
-    else this.space.setInset(folded ? 0 : innerWidth - r.left, 60);
+    const inset = innerWidth <= 760
+      ? { right: 0, bottom: innerHeight - r.top }
+      : { right: folded ? 0 : innerWidth - r.left, bottom: 60 };
+    this.space.setInset(inset.right, inset.bottom);
+    if (this.ui.view === 'map') this.map.resize(innerWidth, innerHeight, inset);
   }
 
   private frame(dt: number, time: number) {
     if (this.mode === 'sky') {
       this.sky.update(dt, time, this.renderer.getPixelRatio());
       this.renderer.render(this.sky.scene, this.sky.camera);
+      return;
+    }
+    if (this.ui.view === 'map') {
+      this.map.update(dt);
+      this.ui.placeMarkers((f) => this.map.project(f.lon, f.lat));
       return;
     }
     this.space.update(dt, this.renderer.getPixelRatio());
