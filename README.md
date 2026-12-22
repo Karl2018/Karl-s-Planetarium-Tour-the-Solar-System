@@ -68,36 +68,7 @@ The site uses relative paths, so it works at the root of a domain or in a subfol
 
 ### GitHub Pages
 
-In the repository, open **Settings, Pages** and set the source to **GitHub Actions**. Then add this as `.github/workflows/pages.yml`:
-
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with: { node-version: 22, cache: npm }
-      - run: npm ci
-      - run: npm test
-      - run: npm run build
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
-        with: { path: dist }
-      - id: deployment
-        uses: actions/deploy-pages@v4
-```
+`.github/workflows/pages.yml` tests, builds and publishes the site on every push to `main`. It needs one setting first: in the repository, open **Settings, Pages** and set **Source** to **GitHub Actions**. Then open **Actions, Deploy to GitHub Pages** and choose **Run workflow**.
 
 ## Accuracy
 
