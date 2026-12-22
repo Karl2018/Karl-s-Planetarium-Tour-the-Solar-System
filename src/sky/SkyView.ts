@@ -142,7 +142,11 @@ export class SkyView {
           low += dusk * pow(near, 2.5) * vec3(0.62, 0.25, 0.07);
           vec3 c = mix(low, zenith, 1.0 - pow(1.0 - up, 4.0 + 3.0 * night));
           float s = max(dot(d, uSun), 0.0);
-          c += step(-1.0, uAlt) * (pow(s, 6000.0) * 3.0 + pow(s, 300.0) * 0.6 + pow(s, 14.0) * 0.12) * vec3(1.0,0.93,0.78);
+          // Measured on the screen, so that the Sun's disc stays round near the edges too.
+          vec3 dv = mat3(viewMatrix) * d, sv = mat3(viewMatrix) * uSun;
+          float gap = length(dv.xy / dv.z - sv.xy / sv.z);
+          float disc = sv.z < -0.05 ? 1.0 / sqrt(1.0 + gap * gap) : 0.0;
+          c += step(-1.0, uAlt) * (pow(disc, 6000.0) * 3.0 + pow(disc, 300.0) * 0.6 + pow(s, 14.0) * 0.12) * vec3(1.0,0.93,0.78);
           // The ground: a plain dark plane, not a model of the real skyline.
           vec3 ground = mix(vec3(0.022,0.034,0.038), vec3(0.003,0.006,0.009), night) * (1.0 - 0.6 * smoothstep(0.0, -0.5, d.y));
           c = mix(ground, c, smoothstep(-0.003, 0.001, d.y));
@@ -196,7 +200,22 @@ export class SkyView {
     const mat = new THREE.ShaderMaterial({
       transparent: true, depthTest: false, depthWrite: false, blending: THREE.AdditiveBlending,
       uniforms: { map: { value: null }, uSun: { value: new THREE.Vector3(1, 0, 0) } },
-      vertexShader: 'varying vec3 vN; varying vec2 vUv; void main(){ vUv = uv; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.0); }',
+      // A wide view stretches anything near its edges. Draw the Moon as it looks in the
+      // middle of the view, then slide it into place, so that it is round everywhere.
+      vertexShader: /* glsl */ `
+        varying vec3 vN; varying vec2 vUv;
+        void main(){
+          vUv = uv;
+          vN = normalize(mat3(modelMatrix) * normal);
+          vec3 c = (modelViewMatrix * vec4(0.0, 0.0, 0.0, 1.0)).xyz;
+          vec3 o = mat3(modelViewMatrix) * position;
+          float away = length(c);
+          vec3 a = c / away; // turn this direction on to (0, 0, -1)
+          vec3 k = vec3(-a.y, a.x, 0.0);
+          vec3 turned = o * -a.z + cross(k, o) + k * dot(k, o) / max(1.0 - a.z, 1e-4);
+          gl_Position = projectionMatrix * vec4(c, 1.0);
+          gl_Position.xy += vec2(projectionMatrix[0][0], projectionMatrix[1][1]) * turned.xy / away * gl_Position.w;
+        }`,
       fragmentShader: /* glsl */ `
         varying vec3 vN; varying vec2 vUv; uniform sampler2D map; uniform vec3 uSun;
         void main(){

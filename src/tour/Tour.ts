@@ -6,7 +6,7 @@ export const STOPS = tourData.stops as { planet: PlanetId; caption: string; half
 
 export interface TourHost {
   /** Fly to a stop and show its facts. */
-  visit(planet: PlanetId): void;
+  visit(planet: PlanetId, world?: string): void;
   /** Switch to another map partway through a stop. */
   halfway(layer: string): void;
   /** Put the camera back on the current stop after the visitor has moved it. */
@@ -43,13 +43,14 @@ export class Tour {
     this.go(index);
   }
 
-  /** Move to a stop. Playing or paused carries over. */
-  go(index: number) {
+  /** Move to a stop, or to one world within it. Playing or paused carries over. */
+  go(index: number, world?: string) {
     this.index = index;
     this.elapsed = 0;
-    this.finished = this.moved = this.switched = false;
+    this.finished = this.moved = false;
+    this.switched = !!world;
     this.render();
-    this.host.visit(STOPS[index].planet);
+    this.host.visit(STOPS[index].planet, world);
   }
 
   private step(by: number) {

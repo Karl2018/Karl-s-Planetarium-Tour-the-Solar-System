@@ -54,7 +54,7 @@ export class App {
     });
 
     this.tour = new Tour({
-      visit: (id) => { this.setView('globe'); this.arrive(id, true); },
+      visit: (id, world) => { this.setView('globe'); this.arrive(id, true, LAYERS[id].find((l) => l.id === world)); },
       recentre: () => {
         this.setView('globe');
         this.ui.select(null);
@@ -66,7 +66,7 @@ export class App {
       exit: () => this.showSky(),
     });
 
-    $('top-actions').append(planetMenu(() => (this.mode === 'sky' ? null : this.ui.planet), (id) => this.jump(id)), this.skyButton, this.startButton);
+    $('top-actions').append(planetMenu(() => (this.mode === 'sky' ? null : { id: this.ui.planet, layer: this.ui.layer }), (id, layer) => this.jump(id, layer)), this.skyButton, this.startButton);
 
     attachGestures(renderer.domElement, {
       drag: (dx, dy) => {
@@ -192,25 +192,26 @@ export class App {
   }
 
   /** Leave the sky, or move between planets, outside the tour. */
-  private explore(id: PlanetId, animate = true) {
-    if (this.mode === 'planet') { this.arrive(id, true); return; }
-    if (animate) this.fade(() => { this.setMode('planet'); this.arrive(id, false); });
-    else { this.setMode('planet'); this.arrive(id, false); }
+  private explore(id: PlanetId, animate = true, layer?: MapLayer) {
+    if (this.mode === 'planet') { this.arrive(id, true, layer); return; }
+    if (animate) this.fade(() => { this.setMode('planet'); this.arrive(id, false, layer); });
+    else { this.setMode('planet'); this.arrive(id, false, layer); }
   }
 
   /** From the planet menu: moves the tour if one is running. */
-  private jump(id: PlanetId) {
-    if (this.tour.active) return this.tour.go(STOPS.findIndex((s) => s.planet === id));
+  private jump(id: PlanetId, layer?: MapLayer) {
+    if (this.tour.active) return this.tour.go(STOPS.findIndex((s) => s.planet === id), layer?.id);
     this.endTour();
-    this.explore(id);
+    // Already in the belt: fly straight from one world to the other.
+    if (layer && this.mode === 'planet' && this.ui.planet === id) this.setLayer(layer);
+    else this.explore(id, true, layer);
   }
 
   private userTouched() { this.tour.takeOver(); }
 
   // --- planets --------------------------------------------------------------
 
-  private arrive(id: PlanetId, fly: boolean) {
-    const layer = this.firstLayer(id);
+  private arrive(id: PlanetId, fly: boolean, layer = this.firstLayer(id)) {
     this.ui.show(id, layer, caption(id, layer));
     this.space.spinning = true;
     this.map.cloudMap = isGasOrIce(id);

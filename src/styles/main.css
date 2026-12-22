@@ -165,6 +165,7 @@ progress::-moz-progress-bar { background: var(--copper); }
 }
 .menu li button { width: 100%; justify-content: flex-start; background: none; border-color: transparent; font-weight: 500; }
 .menu li button:hover { background: rgb(36 52 77 / 0.8); }
+.menu li.inner button { padding-left: 32px; color: var(--soft); }
 .menu li button[aria-current="true"] { color: var(--copper); }
 
 @media (max-width: 760px) {

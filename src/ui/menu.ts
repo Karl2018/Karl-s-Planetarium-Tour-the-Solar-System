@@ -1,18 +1,26 @@
-import { planetFacts, PLANETS, type PlanetId } from '../planets/config';
+import { LAYERS, planetFacts, PLANETS, type MapLayer, type PlanetId } from '../planets/config';
 import { h } from './dom';
 
 /** Button that opens a list of the planets and the asteroid belt. */
-export function planetMenu(current: () => PlanetId | null, choose: (id: PlanetId) => void) {
+export function planetMenu(current: () => { id: PlanetId; layer: MapLayer } | null, choose: (id: PlanetId, layer?: MapLayer) => void) {
   const list = h('ul', { hidden: true, id: 'planet-menu' });
   const button = h('button', { 'aria-expanded': 'false', 'aria-controls': 'planet-menu', onclick: () => toggle(!!list.hidden) }, 'Planets');
   const box = h('div', { class: 'menu' }, button, list);
   const toggle = (open: boolean) => {
     if (open) {
       const now = current();
-      list.replaceChildren(...PLANETS.map((id) => h('li', {}, h('button', {
-        'aria-current': id === now ? 'true' : undefined,
-        onclick: () => { toggle(false); button.focus(); choose(id); },
-      }, planetFacts(id).name))));
+      const item = (name: string, here: boolean, id: PlanetId, layer?: MapLayer) => h('li', { class: layer && 'inner' }, h('button', {
+        'aria-current': here ? 'true' : undefined,
+        onclick: () => { toggle(false); button.focus(); choose(id, layer); },
+      }, name));
+      // Ceres and Vesta are listed under the belt they belong to.
+      list.replaceChildren(...PLANETS.flatMap((id) => {
+        const worlds = LAYERS[id].filter((l) => l.body);
+        return [
+          item(planetFacts(id).name, now?.id === id && !worlds.includes(now.layer), id),
+          ...worlds.map((l) => item(l.body!.name, now?.layer === l, id, l)),
+        ];
+      }));
     }
     list.hidden = !open;
     button.setAttribute('aria-expanded', String(open));

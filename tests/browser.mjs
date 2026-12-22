@@ -2,6 +2,7 @@
 // Needs Playwright: npm i --no-save playwright && npx playwright install chromium
 import { createRequire } from 'node:module';
 import { readFileSync } from 'node:fs';
+import sharp from 'sharp';
 import assert from 'node:assert/strict';
 
 const { chromium } = createRequire(import.meta.url)('playwright');
@@ -82,6 +83,39 @@ const tests = {
     await audit(page, 'sky with panel');
     return page;
   },
+  async 'the Moon stays round at the edge of the sky'() {
+    const page = await open({ ...DESK, reducedMotion: 'reduce' });
+    await page.fill('#time-input', '2026-12-22T20:00');
+    await button(page, 'Find').click();
+    await page.locator('#panel').getByRole('button', { name: /^Moon/ }).click();
+    await button(page, 'Close details').click();
+    await button(page, 'Constellations').click();
+    await button(page, 'Labels').click();
+    const measure = async () => {
+      await page.waitForTimeout(300);
+      // The header and the bottom bar are left out of the picture.
+      const { data, info } = await sharp(await page.screenshot({ clip: { x: 0, y: 90, width: 1280, height: 600 } })).greyscale().raw().toBuffer({ resolveWithObject: true });
+      const soft = await sharp(data, { raw: info }).blur(6).greyscale().raw().toBuffer();
+      let best = 0;
+      for (let i = 0; i < soft.length; i++) if (soft[i] > soft[best]) best = i;
+      const cx = best % 1280, cy = Math.floor(best / 1280);
+      // Second moments of the bright pixels: equal in every direction for a disc.
+      let n = 0, sx = 0, sy = 0, xx = 0, yy = 0, xy = 0;
+      for (let b = -26; b <= 26; b++) for (let a = -26; a <= 26; a++) if (a * a + b * b < 26 * 26 && data[(cy + b) * 1280 + cx + a] > 70) { n++; sx += a; sy += b; xx += a * a; yy += b * b; xy += a * b; }
+      const [p, q, r] = [xx / n - (sx / n) ** 2, yy / n - (sy / n) ** 2, xy / n - (sx / n) * (sy / n)];
+      const d = Math.hypot((p - q) / 2, r);
+      return { x: cx, y: cy + 90, n, ratio: Math.sqrt(((p + q) / 2 + d) / ((p + q) / 2 - d)) };
+    };
+    const middle = await measure();
+    await page.mouse.move(640, 400);
+    await page.mouse.down();
+    await page.mouse.move(1130, 340, { steps: 5 });
+    await page.mouse.up();
+    const edge = await measure();
+    console.log(`      Moon length to width: ${middle.ratio.toFixed(3)} in the middle, ${edge.ratio.toFixed(3)} at x ${edge.x}, y ${edge.y}`);
+    assert.ok(middle.n > 300 && middle.ratio < 1.08 && edge.x > 1000 && edge.n > 300 && edge.ratio < 1.08, JSON.stringify({ middle, edge }));
+    return page;
+  },
   async 'works by keyboard alone'() {
     const page = await open({ ...DESK, reducedMotion: 'reduce' });
     await button(page, 'Planets').waitFor(); // the app has loaded
@@ -132,6 +166,12 @@ const tests = {
     await button(page, 'Ceres').click();
     await page.locator('.marker:not([hidden])', { hasText: 'Ahuna Mons' }).waitFor();
     // Choosing a place on the other world goes there.
+    await button(page, 'Planets').click();
+    assert.equal(await page.locator('#planet-menu [aria-current]').textContent(), 'Ceres');
+    await page.locator('#planet-menu').getByRole('button', { name: 'Vesta' }).click();
+    await page.locator('.marker:not([hidden])', { hasText: 'Divalia Fossae' }).waitFor();
+    await button(page, 'Ceres').click();
+    await page.locator('.marker:not([hidden])', { hasText: 'Occator' }).waitFor();
     await page.locator('#facts').getByRole('button', { name: 'Marcia' }).click();
     await page.locator('.marker.on:not([hidden])', { hasText: 'Marcia' }).waitFor();
     assert.equal(await page.textContent('#map-label'), 'Vesta, asteroid');
@@ -181,7 +221,7 @@ const tests = {
 };
 
 let failed = 0;
-const queue = Object.entries(tests).reverse();
+const queue = Object.entries(tests).filter(([name]) => name.includes(process.env.ONLY ?? '')).reverse();
 await Promise.all([1, 2, 3].map(async () => {
   for (let t; (t = queue.pop());) {
     const [name, run] = t;
