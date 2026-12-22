@@ -116,3 +116,63 @@ input[type="datetime-local"] {
   .panel { background: rgb(11 18 30 / 0.97); left: 8px; right: 8px; top: auto; bottom: calc(8px + env(safe-area-inset-bottom)); width: auto; max-height: 56dvh; }
 }
 @media (max-height: 520px) and (min-width: 761px) { .panel { top: 12px; max-height: calc(100dvh - 24px); } }
+
+/* --- which controls belong to which mode --- */
+body:not([data-mode="sky"]) :is(#sky-labels, #sky-bar) { display: none; }
+body[data-mode="sky"] :is(#markers, #facts, #planet-bar, #map-label) { display: none; }
+
+/* --- planets --- */
+#fade { position: fixed; inset: 0; z-index: 5; background: #02040a; opacity: 0; pointer-events: none; transition: opacity 0.7s; }
+#fade.on { opacity: 1; }
+#markers { z-index: 3; }
+.marker {
+  position: absolute; left: -22px; top: -22px; width: 44px; height: 44px; min-height: 0; padding: 0; border: 0; background: none; pointer-events: auto; will-change: transform;
+}
+.marker:hover { background: none; }
+.marker::before { content: ""; width: 11px; height: 11px; border-radius: 50%; background: var(--copper); border: 2px solid #04120e; box-shadow: 0 0 0 1.5px var(--copper); }
+.marker span {
+  position: absolute; left: 32px; top: 50%; transform: translateY(-50%); font-size: 0.85rem; font-weight: 600; text-shadow: 0 0 6px #000, 0 0 3px #000, 0 1px 2px #000;
+}
+.marker.quiet:not(:hover, :focus-visible) span { opacity: 0; }
+.marker:is(:hover, :focus-visible) { z-index: 2; }
+.marker.on { z-index: 1; }
+.marker.on::before { background: #fff; box-shadow: 0 0 0 4px var(--copper); }
+.map-label {
+  position: fixed; z-index: 4; left: var(--gap); top: 92px; font-weight: 600; font-size: 0.92rem; color: var(--text); background: var(--panel); border-radius: 8px; padding: 4px 11px;
+}
+.loading { position: fixed; z-index: 12; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; gap: 8px; justify-items: center; background: var(--panel); border-radius: var(--radius); padding: 14px 18px; font-size: 0.95rem; font-variant-numeric: tabular-nums; }
+progress { appearance: none; width: 210px; height: 6px; border: 0; border-radius: 3px; overflow: hidden; background: rgb(255 255 255 / 0.16); }
+progress::-webkit-progress-bar { background: rgb(255 255 255 / 0.16); }
+progress::-webkit-progress-value { background: var(--copper); }
+progress::-moz-progress-bar { background: var(--copper); }
+
+.facts-panel { max-height: calc(100dvh - 210px); width: 370px; }
+.facts-panel .caption { font-size: 1.12rem; line-height: 1.42; }
+.facts-panel .fold { margin: -8px -12px 0 0; color: var(--soft); }
+.fact-list { padding-left: 1.1em; display: grid; gap: 7px; }
+.fact-list li::marker { color: var(--copper); }
+.source { font-size: 0.82rem; color: var(--soft); white-space: nowrap; }
+.chips { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; }
+.chips button { min-height: 38px; padding: 0 11px; font-size: 0.9rem; font-weight: 500; }
+.feature-box:not(:empty) { border: 1px solid var(--copper); border-radius: 9px; padding: 11px 13px; margin-bottom: 10px; }
+.bar .group > .gap { flex: none; padding: 0; width: 1px; align-self: stretch; background: var(--line); margin-inline: 3px; }
+
+/* --- planet menu --- */
+.menu { position: relative; }
+.menu ul {
+  position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; list-style: none; padding: 6px; min-width: 170px;
+  background: rgb(11 18 30 / 0.98); border: 1px solid var(--line); border-radius: var(--radius); max-height: 70dvh; overflow: auto;
+}
+.menu li button { width: 100%; justify-content: flex-start; background: none; border-color: transparent; font-weight: 500; }
+.menu li button:hover { background: rgb(36 52 77 / 0.8); }
+.menu li button[aria-current="true"] { color: var(--copper); }
+
+@media (max-width: 760px) {
+  .top-actions button { padding-inline: 11px; }
+  .title { min-width: 0; }
+  #status { font-size: 0.84rem; }
+  .facts-panel { width: auto; bottom: calc(76px + env(safe-area-inset-bottom)); max-height: 40dvh; padding: 14px 16px; }
+  .map-label { top: 84px; font-size: 0.85rem; }
+  .bar .views button { padding-inline: 10px; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

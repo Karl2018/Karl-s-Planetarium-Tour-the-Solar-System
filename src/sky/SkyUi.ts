@@ -24,6 +24,8 @@ function moonPhaseName(date: Date): string {
 /** Date/time control, toggles, object list and details for the Belfast sky. */
 export class SkyUi {
   live = true;
+  /** False while a planet is on screen: the clock then stops updating the page. */
+  active = true;
   private input = h('input', { type: 'datetime-local', id: 'time-input', 'aria-label': 'Date and time in Belfast', min: '1900-01-01T00:00', max: '2100-12-31T23:59' });
   private nowButton = h('button', { onclick: () => this.goLive(), 'aria-pressed': 'true' }, 'Now');
   private dismissedDay = false;
@@ -46,7 +48,7 @@ export class SkyUi {
     );
     this.input.addEventListener('change', () => this.readInput());
     this.setTime(new Date(), true);
-    setInterval(() => { if (this.live && !document.hidden) this.setTime(new Date(), true); }, 1000);
+    setInterval(() => { if (this.live && this.active && !document.hidden) this.setTime(new Date(), true); }, 1000);
   }
 
   private step(hours: number) { this.setTime(new Date(this.sky.date.getTime() + hours * 3600000), false); }

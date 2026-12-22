@@ -1,0 +1,293 @@
+{
+  "mercury": [
+    {
+      "name": "Caloris Planitia",
+      "lat": 31.6525,
+      "lon": 161.9848,
+      "text": "The floor of a giant impact basin about 1,500 km across. The name means “hot plain”, because the surface gets hottest near here.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/979"
+    },
+    {
+      "name": "Rembrandt",
+      "lat": -32.8916,
+      "lon": 87.8657,
+      "text": "An impact basin 716 km across, named after the Dutch painter Rembrandt van Rijn.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14563"
+    },
+    {
+      "name": "Beethoven",
+      "lat": -20.8625,
+      "lon": -124.2103,
+      "text": "A crater 630 km across, named after the composer Ludwig van Beethoven.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/660"
+    },
+    {
+      "name": "Rachmaninoff",
+      "lat": 27.6609,
+      "lon": 57.3702,
+      "text": "A crater 305 km across, named after the Russian composer Sergei Rachmaninoff.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14653"
+    },
+    {
+      "name": "Debussy",
+      "lat": -33.9513,
+      "lon": 12.5377,
+      "text": "A crater 81 km across with bright rays of crushed rock around it, named after the French composer Claude Debussy.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14647"
+    },
+    {
+      "name": "Kuiper",
+      "lat": -11.3363,
+      "lon": -31.3203,
+      "text": "A crater 62 km across, named after Gerard Kuiper, a member of the Mariner 10 imaging team.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/3140"
+    },
+    {
+      "name": "Discovery Rupes",
+      "lat": -54.7,
+      "lon": -37.2415,
+      "text": "A line of cliffs about 412 km long, named after a ship from Captain Cook’s last voyage to the Pacific.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/1548"
+    }
+  ],
+  "venus": [
+    {
+      "name": "Maxwell Montes",
+      "lat": 65.2,
+      "lon": 3.3,
+      "text": "A mountain range about 797 km across. It is named after the physicist James Clerk Maxwell, a rare exception on a planet where most features have women’s names.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/3766"
+    },
+    {
+      "name": "Ishtar Terra",
+      "lat": 70.4,
+      "lon": 27.5,
+      "text": "A northern highland region about 5,610 km across, named after the Babylonian goddess of love.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/2733"
+    },
+    {
+      "name": "Aphrodite Terra",
+      "lat": -5.8,
+      "lon": 104.8,
+      "text": "A highland region about 10,000 km long near the equator, named after the Greek goddess of love.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/317"
+    },
+    {
+      "name": "Maat Mons",
+      "lat": 0.5,
+      "lon": -165.4,
+      "text": "A mountain about 395 km across, named after the Egyptian goddess of truth and justice.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/3550"
+    },
+    {
+      "name": "Beta Regio",
+      "lat": 25.3,
+      "lon": -77.2,
+      "text": "A region about 2,869 km across, named after the second letter of the Greek alphabet.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/721"
+    },
+    {
+      "name": "Alpha Regio",
+      "lat": -25.5,
+      "lon": 0.3,
+      "text": "A region about 1,897 km across, named after the first letter of the Greek alphabet.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/203"
+    },
+    {
+      "name": "Mead",
+      "lat": 12.5,
+      "lon": 57.2,
+      "text": "A crater 270 km across, named after the American anthropologist Margaret Mead.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/3787"
+    }
+  ],
+  "mars": [
+    {
+      "name": "Olympus Mons",
+      "lat": 18.6528,
+      "lon": -133.8025,
+      "text": "The largest volcano in the solar system, about 610 km across.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/4453"
+    },
+    {
+      "name": "Valles Marineris",
+      "lat": -14.0059,
+      "lon": -58.5877,
+      "text": "A canyon system about 3,760 km long, named in honour of the team behind the Mariner 9 spacecraft.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/6288"
+    },
+    {
+      "name": "Hellas Planitia",
+      "lat": -42.4301,
+      "lon": 70.5025,
+      "text": "A vast southern plain about 2,300 km across. It shows up bright in this mosaic.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/2432"
+    },
+    {
+      "name": "Syrtis Major Planum",
+      "lat": 9.2007,
+      "lon": 67.103,
+      "text": "A large dark plain about 1,215 km across, first named as a dark marking seen on the planet.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/5796"
+    },
+    {
+      "name": "Elysium Mons",
+      "lat": 25.0232,
+      "lon": 147.2138,
+      "text": "A mountain about 401 km across, far from the cluster around Olympus Mons.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/1783"
+    },
+    {
+      "name": "Gale",
+      "lat": -5.3672,
+      "lon": 137.811,
+      "text": "A crater 154 km across, named after the Australian astronomer Walter Gale.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/2071"
+    },
+    {
+      "name": "Jezero",
+      "lat": 18.4082,
+      "lon": 77.6873,
+      "text": "A crater about 48 km across, named after a town in Bosnia-Herzegovina.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14300"
+    }
+  ],
+  "earth": [
+    {
+      "name": "Belfast",
+      "lat": 54.5942,
+      "lon": -5.9282,
+      "text": "Where the tour begins, on the coast of Northern Ireland.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_50m_populated_places_simple.geojson"
+    },
+    {
+      "name": "Mount Everest",
+      "lat": 27.9805,
+      "lon": 86.8806,
+      "text": "The highest point above sea level, at 8,848 m, in the Himalayas.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    },
+    {
+      "name": "Mauna Kea",
+      "lat": 19.8205,
+      "lon": -155.4681,
+      "text": "A Hawaiian volcano that is taller from base to summit than Everest, though most of it is underwater.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    },
+    {
+      "name": "Kilimanjaro",
+      "lat": -3.0757,
+      "lon": 37.3533,
+      "text": "A mountain in East Africa, 5,895 m high.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    },
+    {
+      "name": "Aconcagua",
+      "lat": -32.6557,
+      "lon": -70.0158,
+      "text": "A mountain in the Andes, 6,959 m high.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    },
+    {
+      "name": "Vinson Massif",
+      "lat": -78.5294,
+      "lon": -85.6337,
+      "text": "A mountain in Antarctica, 4,892 m high.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    },
+    {
+      "name": "Uluru",
+      "lat": -25.345,
+      "lon": 131.036,
+      "text": "A sandstone rock formation in central Australia, 863 m above sea level.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_geography_regions_elevation_points.geojson"
+    },
+    {
+      "name": "Victoria Falls",
+      "lat": -17.928,
+      "lon": 25.8528,
+      "text": "A waterfall on the Zambezi River in southern Africa.",
+      "source": "https://github.com/nvkelso/natural-earth-vector/blob/master/geojson/ne_10m_geography_regions_points.geojson"
+    }
+  ],
+  "jupiter": [
+    {
+      "name": "Great Red Spot",
+      "lat": -20.3,
+      "lon": 131,
+      "text": "A giant storm that has been observed for more than 300 years.",
+      "placement": "Its position is read from this map, which was made from images taken in December 2000. Storms move, so it is not at this longitude today.",
+      "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "name": "Bright equatorial zone",
+      "lat": 1,
+      "lon": 0,
+      "text": "A pale cloud band. Jupiter’s fast spin creates jet streams that split its clouds into bright zones and dark belts.",
+      "placement": "Only the latitude is meaningful: this feature wraps around the planet.",
+      "source": "https://science.nasa.gov/jupiter/facts/"
+    },
+    {
+      "name": "Dark northern belt",
+      "lat": 13,
+      "lon": 0,
+      "text": "A dark cloud belt. The vivid colours may come from gases containing sulphur and phosphorus rising from below.",
+      "placement": "Only the latitude is meaningful: this feature wraps around the planet.",
+      "source": "https://science.nasa.gov/jupiter/facts/"
+    }
+  ],
+  "saturn": [
+    {
+      "name": "North polar hexagon",
+      "lat": 82,
+      "lon": 0,
+      "text": "A six-sided jet stream about 30,000 km across around the north pole, with winds of about 322 km per hour and a huge storm at its centre.",
+      "placement": "The marker shows the polar region. This map does not show the hexagon clearly.",
+      "source": "https://science.nasa.gov/saturn/facts/"
+    },
+    {
+      "name": "Equatorial jet",
+      "lat": 0,
+      "lon": 0,
+      "text": "Upper winds here reach about 500 metres per second.",
+      "placement": "Only the latitude is meaningful: this feature wraps around the planet.",
+      "source": "https://science.nasa.gov/saturn/facts/"
+    },
+    {
+      "name": "South polar decagon",
+      "lat": -82,
+      "lon": 0,
+      "text": "A ten-sided wave around the south pole, found in Hubble images and reported in September 2026.",
+      "placement": "The marker shows the polar region. The wave is not visible on this map.",
+      "source": "https://science.nasa.gov/saturn/facts/"
+    }
+  ],
+  "uranus": [
+    {
+      "name": "Equatorial winds",
+      "lat": 0,
+      "lon": 0,
+      "text": "Winds at the equator blow in the opposite direction to the planet’s spin. Nearer the poles they flow with it. Speeds can reach 900 km per hour.",
+      "placement": "Only the latitude is meaningful: this feature wraps around the planet.",
+      "source": "https://science.nasa.gov/uranus/facts/"
+    },
+    {
+      "name": "Polar region",
+      "lat": 82,
+      "lon": 0,
+      "text": "For nearly a quarter of each Uranian year the Sun shines directly over one pole.",
+      "placement": "The marker shows the polar region, not a single feature.",
+      "source": "https://science.nasa.gov/uranus/facts/"
+    }
+  ],
+  "neptune": [
+    {
+      "name": "Great Dark Spot (1989)",
+      "lat": -16,
+      "lon": 22,
+      "text": "A storm big enough to contain the whole Earth, seen by Voyager 2 in 1989. It has since disappeared, and new ones have formed elsewhere.",
+      "placement": "Its position is read from this map. The storm no longer exists.",
+      "source": "https://science.nasa.gov/neptune/facts/"
+    }
+  ]
+}

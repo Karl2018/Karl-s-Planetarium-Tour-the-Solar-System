@@ -1,0 +1,14 @@
+{
+  "secondsPerStop": 24,
+  "liftOff": "Leaving Belfast. From up here the whole city fits under your fingertip.",
+  "stops": [
+    { "planet": "mercury", "caption": "Our first stop is the smallest planet, a cratered world that races around the Sun." },
+    { "planet": "venus", "caption": "Venus is nearly Earth's twin in size, but its clouds hide a crushing, furnace-hot surface." },
+    { "planet": "earth", "caption": "Home. From space, the oceans stand out first." },
+    { "planet": "mars", "caption": "Mars is a cold desert with giant volcanoes, and signs that water once flowed there." },
+    { "planet": "jupiter", "caption": "Jupiter is the giant of the family. There is no ground here, only cloud above ever deeper gas and liquid." },
+    { "planet": "saturn", "caption": "Saturn's rings look solid from here, but they are countless separate pieces in orbit." },
+    { "planet": "uranus", "caption": "Uranus rolls around the Sun on its side." },
+    { "planet": "neptune", "caption": "Our last stop is dim, distant and swept by the fastest winds of any planet." }
+  ]
+}

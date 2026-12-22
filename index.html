@@ -15,6 +15,7 @@
   <a class="skip" href="#time-input">Skip to the date and time controls</a>
   <canvas id="view" tabindex="0" role="application" aria-label="Night sky above Belfast. Use the arrow keys to look around, plus and minus to zoom, and Enter to select what is in the centre."></canvas>
   <div id="sky-labels" class="layer" aria-hidden="true"></div>
+  <div id="markers" class="layer" role="group" aria-label="Places on this planet"></div>
 
   <header class="top">
     <div class="title">
@@ -28,8 +29,19 @@
     <div id="notice" class="notice" hidden></div>
     <aside id="panel" class="panel" aria-label="Details" tabindex="-1" hidden></aside>
     <section id="sky-bar" class="bar" aria-label="Sky controls"></section>
+
+    <aside id="facts" class="panel facts-panel" aria-labelledby="planet-name"></aside>
+    <section id="planet-bar" class="bar" aria-label="Planet controls">
+      <div class="group views" role="group" aria-label="View"></div>
+    </section>
+    <p id="map-label" class="map-label"></p>
+    <div id="loading" class="loading" hidden>
+      <label id="loading-text" for="loading-bar">Loading map</label>
+      <progress id="loading-bar" max="1" value="0"></progress>
+    </div>
   </main>
 
+  <div id="fade" aria-hidden="true"></div>
   <p id="live" class="sr-only" role="status" aria-live="polite"></p>
 
   <div id="fallback" class="fallback" hidden>

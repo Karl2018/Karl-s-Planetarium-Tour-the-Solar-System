@@ -1,0 +1,490 @@
+{
+  "mercury": {
+    "name": "Mercury",
+    "position": "First planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 2440.5,
+      "polarRadiusKm": 2438.3,
+      "axialTiltDeg": 0.034,
+      "rotationHours": 1407.6,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter",
+        "value": "4,881 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "57.9 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "88 Earth days",
+        "source": "https://science.nasa.gov/mercury/facts/"
+      },
+      {
+        "label": "Day (sunrise to sunrise)",
+        "value": "176 Earth days",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "0.03°",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/mercuryfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "0",
+        "source": "https://science.nasa.gov/mercury/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It is the fastest planet, moving at nearly 47 km per second and circling the Sun every 88 Earth days.",
+        "source": "https://science.nasa.gov/mercury/facts/"
+      },
+      {
+        "text": "Daytime temperatures reach 430 °C, but nights can fall to −180 °C because there is no atmosphere to hold the heat.",
+        "source": "https://science.nasa.gov/mercury/facts/"
+      },
+      {
+        "text": "Its metal core is huge, about 85% of the planet’s radius.",
+        "source": "https://science.nasa.gov/mercury/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Mercury may have water ice. Some deep craters at its poles never see sunlight, so ice could survive on the planet closest to the Sun.",
+      "source": "https://science.nasa.gov/mercury/facts/"
+    }
+  },
+  "venus": {
+    "name": "Venus",
+    "position": "Second planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 6051.8,
+      "polarRadiusKm": 6051.8,
+      "axialTiltDeg": 177.36,
+      "rotationHours": -5832.6,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter",
+        "value": "12,104 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "108.2 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "225 Earth days",
+        "source": "https://science.nasa.gov/venus/facts/"
+      },
+      {
+        "label": "Day (sunrise to sunrise)",
+        "value": "117 Earth days",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "177.36° (it spins backwards)",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "0",
+        "source": "https://science.nasa.gov/venus/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It is the hottest planet, at about 467 °C on the surface, because its thick atmosphere traps heat.",
+        "source": "https://science.nasa.gov/venus/facts/"
+      },
+      {
+        "text": "Air pressure at the surface is about 93 times that at sea level on Earth.",
+        "source": "https://science.nasa.gov/venus/facts/"
+      },
+      {
+        "text": "Winds at the cloud tops have been measured at up to 360 km per hour.",
+        "source": "https://science.nasa.gov/venus/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Venus takes 243 Earth days to spin once but only 225 to orbit the Sun, so one rotation lasts longer than its year.",
+      "source": "https://science.nasa.gov/venus/facts/"
+    }
+  },
+  "earth": {
+    "name": "Earth",
+    "position": "Third planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 6378.137,
+      "polarRadiusKm": 6356.752,
+      "axialTiltDeg": 23.44,
+      "rotationHours": 23.9345,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter",
+        "value": "12,756 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "149.6 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "365.25 days",
+        "source": "https://science.nasa.gov/earth/facts/"
+      },
+      {
+        "label": "Day (one rotation)",
+        "value": "23.9 hours",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "23.44°",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "1",
+        "source": "https://science.nasa.gov/earth/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Ocean covers about 71% of the surface and holds 97% of Earth’s water.",
+        "source": "https://science.nasa.gov/earth/facts/"
+      },
+      {
+        "text": "It is the only place we know of that is inhabited by living things.",
+        "source": "https://science.nasa.gov/earth/facts/"
+      },
+      {
+        "text": "Its 23.4° tilt gives us the seasons.",
+        "source": "https://science.nasa.gov/earth/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "The tallest mountain from base to summit is not Everest but Mauna Kea in Hawaii. Most of it is under the sea.",
+      "source": "https://science.nasa.gov/earth/facts/"
+    }
+  },
+  "mars": {
+    "name": "Mars",
+    "position": "Fourth planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 3396.2,
+      "polarRadiusKm": 3376.2,
+      "axialTiltDeg": 25.19,
+      "rotationHours": 24.6229,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter",
+        "value": "6,792 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "228.0 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "687 Earth days",
+        "source": "https://science.nasa.gov/mars/facts/"
+      },
+      {
+        "label": "Day (one rotation)",
+        "value": "24.6 hours",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "25.19°",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "2",
+        "source": "https://science.nasa.gov/mars/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It has the largest volcano in the solar system, Olympus Mons, with a base about as big as Arizona.",
+        "source": "https://science.nasa.gov/mars/facts/"
+      },
+      {
+        "text": "Its largest canyon, Valles Marineris, is more than 10 times longer than the Grand Canyon.",
+        "source": "https://science.nasa.gov/mars/facts/"
+      },
+      {
+        "text": "It looks red because iron in its rocks and dust has rusted.",
+        "source": "https://science.nasa.gov/mars/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Mars could one day have a ring. Its moon Phobos is drifting closer and will crash or break apart in about 50 million years.",
+      "source": "https://science.nasa.gov/mars/facts/"
+    }
+  },
+  "jupiter": {
+    "name": "Jupiter",
+    "position": "Fifth planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 71492,
+      "polarRadiusKm": 66854,
+      "axialTiltDeg": 3.13,
+      "rotationHours": 9.925,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter at the equator",
+        "value": "142,984 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "778.5 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "About 12 Earth years",
+        "source": "https://science.nasa.gov/jupiter/facts/"
+      },
+      {
+        "label": "Day (one rotation)",
+        "value": "9.9 hours",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "3.13°",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "115 recognised",
+        "source": "https://science.nasa.gov/jupiter/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It has the shortest day of any planet, spinning once in just 9.9 hours.",
+        "source": "https://science.nasa.gov/jupiter/facts/"
+      },
+      {
+        "text": "It holds more than twice as much material as all the other planets combined.",
+        "source": "https://science.nasa.gov/jupiter/facts/"
+      },
+      {
+        "text": "The Great Red Spot is a storm that has been seen for more than 300 years.",
+        "source": "https://science.nasa.gov/jupiter/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Jupiter has rings too. They are so dark and faint that nobody knew until the Voyager 1 spacecraft found them in 1979.",
+      "source": "https://science.nasa.gov/jupiter/facts/"
+    }
+  },
+  "saturn": {
+    "name": "Saturn",
+    "position": "Sixth planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 60268,
+      "polarRadiusKm": 54364,
+      "axialTiltDeg": 26.73,
+      "rotationHours": 10.656,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter at the equator",
+        "value": "120,536 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "1,432 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "29.4 Earth years",
+        "source": "https://science.nasa.gov/saturn/facts/"
+      },
+      {
+        "label": "Day (one rotation)",
+        "value": "10.7 hours",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "26.73°",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/saturnfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "274 confirmed",
+        "source": "https://science.nasa.gov/saturn/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "Its rings are billions of pieces of ice and rock, from dust grains to chunks as large as mountains.",
+        "source": "https://science.nasa.gov/saturn/facts/"
+      },
+      {
+        "text": "It has 274 confirmed moons, far more than any other planet.",
+        "source": "https://science.nasa.gov/saturn/facts/"
+      },
+      {
+        "text": "Winds near the equator reach 500 metres per second, over four times the strongest hurricane winds on Earth.",
+        "source": "https://science.nasa.gov/saturn/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "The rings stretch up to 282,000 km from the planet, yet the main rings are typically only about 10 metres thick.",
+      "source": "https://science.nasa.gov/saturn/facts/"
+    }
+  },
+  "uranus": {
+    "name": "Uranus",
+    "position": "Seventh planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 25559,
+      "polarRadiusKm": 24973,
+      "axialTiltDeg": 97.77,
+      "rotationHours": -17.24,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter at the equator",
+        "value": "51,118 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "2,867 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+      },
+      {
+        "label": "Year",
+        "value": "84 Earth years",
+        "source": "https://science.nasa.gov/uranus/facts/"
+      },
+      {
+        "label": "Day (one rotation)",
+        "value": "17.2 hours",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "97.77° (it lies on its side)",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/uranusfact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "28",
+        "source": "https://science.nasa.gov/uranus/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It is tipped almost completely onto its side, perhaps after a collision with an Earth-sized object long ago.",
+        "source": "https://science.nasa.gov/uranus/facts/"
+      },
+      {
+        "text": "Methane in its atmosphere gives it its blue colour.",
+        "source": "https://science.nasa.gov/uranus/facts/"
+      },
+      {
+        "text": "Its atmosphere can be as cold as −224 °C, colder than Neptune’s in some places.",
+        "source": "https://science.nasa.gov/uranus/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Each pole gets about 21 years of sunlight while the other half of the planet has a 21-year winter.",
+      "source": "https://science.nasa.gov/uranus/facts/"
+    }
+  },
+  "neptune": {
+    "name": "Neptune",
+    "position": "Eighth planet from the Sun",
+    "physical": {
+      "equatorialRadiusKm": 24764,
+      "polarRadiusKm": 24341,
+      "axialTiltDeg": 28.32,
+      "rotationHours": 16.11,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+    },
+    "figures": [
+      {
+        "label": "Diameter at the equator",
+        "value": "49,528 km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+      },
+      {
+        "label": "Distance from the Sun",
+        "value": "4,515 million km",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+      },
+      {
+        "label": "Year",
+        "value": "165 Earth years",
+        "source": "https://science.nasa.gov/neptune/facts/"
+      },
+      {
+        "label": "Day (one rotation)",
+        "value": "16.1 hours",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+      },
+      {
+        "label": "Axial tilt",
+        "value": "28.32°",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/neptunefact.html"
+      },
+      {
+        "label": "Moons",
+        "value": "16",
+        "source": "https://science.nasa.gov/neptune/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It is the windiest planet, with methane clouds driven at more than 2,000 km per hour.",
+        "source": "https://science.nasa.gov/neptune/facts/"
+      },
+      {
+        "text": "Sunlight takes about 4 hours to reach it.",
+        "source": "https://science.nasa.gov/neptune/facts/"
+      },
+      {
+        "text": "It was the first planet found by mathematics rather than by regular observations of the sky.",
+        "source": "https://science.nasa.gov/neptune/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Neptune is not really deep blue. The famous 1989 images were adjusted to show clouds, and it looks much more like Uranus.",
+      "source": "https://science.nasa.gov/neptune/facts/"
+    }
+  }
+}
