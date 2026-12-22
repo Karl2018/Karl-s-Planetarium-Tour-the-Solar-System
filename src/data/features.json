@@ -152,6 +152,80 @@
       "source": "https://planetarynames.wr.usgs.gov/Feature/14300"
     }
   ],
+  "asteroid-belt": [
+    {
+      "name": "Occator",
+      "layer": "ceres",
+      "lat": 19.8193,
+      "lon": -120.665,
+      "text": "A crater 92 km wide and 4 km deep that holds the brightest spots on Ceres.",
+      "source": "https://science.nasa.gov/photojournal/occator-crater-and-ceres-brightest-spots/"
+    },
+    {
+      "name": "Ahuna Mons",
+      "layer": "ceres",
+      "lat": -10.4778,
+      "lon": -43.8004,
+      "text": "Ceres's lonely mountain, about 20 km across.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/15409"
+    },
+    {
+      "name": "Kerwan",
+      "layer": "ceres",
+      "lat": -10.7666,
+      "lon": 123.9873,
+      "text": "The widest named crater on Ceres, about 280 km across.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/15339"
+    },
+    {
+      "name": "Dantu",
+      "layer": "ceres",
+      "lat": 24.3018,
+      "lon": 138.2256,
+      "text": "A crater about 126 km across, named after a Ghanaian god of corn planting.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/15335"
+    },
+    {
+      "name": "Haulani",
+      "layer": "ceres",
+      "lat": 5.8008,
+      "lon": 10.7732,
+      "text": "A crater about 34 km across, named after a Hawaiian plant goddess.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/15338"
+    },
+    {
+      "name": "Rheasilvia",
+      "layer": "vesta",
+      "lat": -71.9506,
+      "lon": 86.3031,
+      "text": "An impact basin 500 km wide, nearly as wide as Vesta itself, with a central peak that rivals Olympus Mons.",
+      "source": "https://science.nasa.gov/mission/dawn/science/vesta/"
+    },
+    {
+      "name": "Veneneia",
+      "layer": "vesta",
+      "lat": -47.9317,
+      "lon": -54.324,
+      "text": "An older basin about 400 km wide, partly covered by Rheasilvia.",
+      "source": "https://science.nasa.gov/mission/dawn/science/vesta/"
+    },
+    {
+      "name": "Marcia",
+      "layer": "vesta",
+      "lat": 8.9786,
+      "lon": -20.4521,
+      "text": "A crater about 68 km across.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14882"
+    },
+    {
+      "name": "Divalia Fossae",
+      "layer": "vesta",
+      "lat": -9.0527,
+      "lon": -163.7695,
+      "text": "Long troughs near the equator, about 549 km from end to end.",
+      "source": "https://planetarynames.wr.usgs.gov/Feature/14911"
+    }
+  ],
   "earth": [
     {
       "name": "Belfast",

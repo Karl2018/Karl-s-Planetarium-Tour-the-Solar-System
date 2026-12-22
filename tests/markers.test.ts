@@ -10,13 +10,14 @@ import { lonLatToUv, lonLatToVector, uvToLonLat, wrapLon } from '../src/map/coor
 const lonGap = (a: number, b: number) => Math.abs(wrapLon(a - b));
 
 describe('markers match the USGS Gazetteer', () => {
-  for (const planet of ['mercury', 'venus', 'mars'] as const) {
+  for (const planet of ['mercury', 'venus', 'mars', 'ceres', 'vesta'] as const) {
+    const markers = planet === 'ceres' || planet === 'vesta' ? features['asteroid-belt'].filter((f) => f.layer === planet) : features[planet];
     const reference = gazetteer[planet] as Record<string, { lat: number; lon360: number; ptLon: number }>;
-    it(`${planet} has 5 to 8 markers`, () => {
-      expect(features[planet].length).toBeGreaterThanOrEqual(5);
-      expect(features[planet].length).toBeLessThanOrEqual(8);
+    it(`${planet} has a sensible number of markers`, () => {
+      expect(markers.length).toBeGreaterThanOrEqual(planet === 'vesta' ? 4 : 5);
+      expect(markers.length).toBeLessThanOrEqual(8);
     });
-    for (const f of features[planet]) {
+    for (const f of markers) {
       it(`${planet}: ${f.name}`, () => {
         const ref = reference[f.name];
         expect(f.lat).toBeCloseTo(ref.lat, 3);
@@ -76,7 +77,7 @@ describe('content', () => {
     }
     for (const f of Object.values(features).flat()) expect(f.source).toMatch(/^https:\/\//);
   });
-  it('the tour visits all eight planets in order', () => {
+  it('the tour visits all eight planets and the belt in order', () => {
     expect(tour.stops.map((s) => s.planet)).toEqual(Object.keys(facts));
   });
 });

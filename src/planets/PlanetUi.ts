@@ -78,9 +78,8 @@ export class PlanetUi {
     // Keep keyboard focus on the same control when the bar is redrawn.
     const focused = this.bar.contains(document.activeElement) ? document.activeElement!.textContent : null;
     this.bar.querySelector('.views')!.replaceChildren(
-      pick('Globe', this.view === 'globe', () => this.on.view('globe')),
-      pick('Flat map', this.view === 'map', () => this.on.view('map')),
-      ...(layers.length > 1 ? [h('span', { class: 'gap' }), ...layers.map((l) => pick(l.id === 'radar' ? 'Radar' : 'Clouds', l === this.layer, () => this.on.layer(l)))] : []),
+      ...(this.layer.overview ? [] : [pick('Globe', this.view === 'globe', () => this.on.view('globe')), pick('Flat map', this.view === 'map', () => this.on.view('map'))]),
+      ...(layers.length > 1 ? [...(this.layer.overview ? [] : [h('span', { class: 'gap' })]), ...layers.map((l) => pick(l.button!, l === this.layer, () => this.on.layer(l)))] : []),
     );
     if (focused) [...this.bar.querySelectorAll('button')].find((b) => b.textContent === focused)?.focus();
     $('map-label').textContent = this.layer.label;
@@ -108,7 +107,7 @@ export class PlanetUi {
     // The selected marker goes first so that its name always shows.
     const order = [...this.markers].sort((a, b) => Number(b.feature === this.selected) - Number(a.feature === this.selected));
     for (const { feature, el } of order) {
-      const p = this.layer.markers ? project(feature) : { x: 0, y: 0, visible: false };
+      const p = this.layer.markers && (!feature.layer || feature.layer === this.layer.id) ? project(feature) : { x: 0, y: 0, visible: false };
       if (el.hidden === p.visible) el.hidden = !p.visible;
       if (!p.visible) continue;
       el.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;

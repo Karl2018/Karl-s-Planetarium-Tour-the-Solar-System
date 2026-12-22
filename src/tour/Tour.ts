@@ -2,11 +2,13 @@ import tourData from '../data/tour.json';
 import type { PlanetId } from '../planets/config';
 import { $, announce, h } from '../ui/dom';
 
-export const STOPS = tourData.stops as { planet: PlanetId; caption: string }[];
+export const STOPS = tourData.stops as { planet: PlanetId; caption: string; halfway?: string; worlds?: Record<string, string> }[];
 
 export interface TourHost {
   /** Fly to a stop and show its facts. */
   visit(planet: PlanetId): void;
+  /** Switch to another map partway through a stop. */
+  halfway(layer: string): void;
   /** Put the camera back on the current stop after the visitor has moved it. */
   recentre(): void;
   /** True once the planet is in place and its map is ready. */
@@ -22,9 +24,10 @@ export class Tour {
   private elapsed = 0;
   private finished = false;
   private moved = false;
+  private switched = false;
   private play = h('button', { class: 'primary', onclick: () => (this.playing ? this.pause() : this.resume()) });
-  private prev = h('button', { class: 'icon', 'aria-label': 'Previous planet', onclick: () => this.step(-1) }, '\u2039');
-  private next = h('button', { class: 'icon', 'aria-label': 'Next planet', onclick: () => this.step(1) }, '\u203a');
+  private prev = h('button', { class: 'icon', 'aria-label': 'Previous stop', onclick: () => this.step(-1) }, '\u2039');
+  private next = h('button', { class: 'icon', 'aria-label': 'Next stop', onclick: () => this.step(1) }, '\u203a');
   private count = h('span', { class: 'count' });
   private meter = h('span', { class: 'meter', 'aria-hidden': 'true' });
   private box = h('div', { class: 'group tour', role: 'group', 'aria-label': 'Tour controls', hidden: true },
@@ -44,7 +47,7 @@ export class Tour {
   go(index: number) {
     this.index = index;
     this.elapsed = 0;
-    this.finished = this.moved = false;
+    this.finished = this.moved = this.switched = false;
     this.render();
     this.host.visit(STOPS[index].planet);
   }
@@ -86,6 +89,8 @@ export class Tour {
     if (!this.active || !this.playing || !this.host.settled()) return;
     this.elapsed += dt;
     this.meter.style.transform = `scaleX(${Math.min(1, this.elapsed / tourData.secondsPerStop)})`;
+    const later = STOPS[this.index].halfway;
+    if (later && !this.switched && this.elapsed > tourData.secondsPerStop / 2) { this.switched = true; this.host.halfway(later); }
     if (this.elapsed < tourData.secondsPerStop) return;
     if (this.index < STOPS.length - 1) this.go(this.index + 1);
     else {

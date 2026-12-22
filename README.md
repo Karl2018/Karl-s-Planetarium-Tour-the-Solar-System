@@ -1,6 +1,6 @@
 # Belfast Night Sky Tour
 
-An interactive planetarium. It shows the real sky above Belfast (54.597° N, 5.930° W) at any moment, then takes visitors on a guided 3D tour of the eight planets, each with a globe and a flat map.
+An interactive planetarium. It shows the real sky above Belfast (54.597° N, 5.930° W) at any moment, then takes visitors on a guided 3D tour of the eight planets and the asteroid belt, with globes and flat maps.
 
 It is a static site built with Vite, TypeScript and Three.js. There is no backend, there are no API keys, and the running site makes no requests to other websites.
 
@@ -52,7 +52,9 @@ For example, to change the first caption and slow the tour down, edit `src/data/
 }
 ```
 
-Keep all eight stops in the list. `npm test` fails if a stop or a source is missing.
+Keep all nine stops in the list. The asteroid belt stop also has `halfway`, the world it moves on to, and `worlds`, a caption for each. `npm test` fails if a stop or a source is missing.
+
+Markers in the asteroid belt also need `"layer": "ceres"` or `"vesta"`.
 
 Marker longitudes run from -180 to 180 and are **positive to the east** on every planet. Many published maps use 0 to 360 east, or count west, so convert first: Olympus Mons is 226.2° E, which is -133.8 here. Markers from the USGS Gazetteer are checked against `tests/fixtures/gazetteer.json`.
 
@@ -75,6 +77,9 @@ The site uses relative paths, so it works at the root of a domain or in a subfol
 - Planet, Sun and Moon positions come from Astronomy Engine and are tested to within 0.02° of JPL Horizons. Positions leave out atmospheric refraction, which lifts objects near the horizon by up to about half a degree.
 - Stars are those of magnitude 6.5 or brighter in the HYG catalogue.
 - In the space view, sizes and distances are compressed, and the screen says so. Axial tilts are real.
+- Terrain on Mercury, Venus, Earth, Mars, Ceres and Vesta comes from measured elevation models. Heights are exaggerated so they can be seen, by an amount shown on screen; Vesta is its true shape. Tests check that named craters and mountains are really low or high.
+- The belt view places 9,591 real asteroids from JPL orbit data, treating each as undisturbed by the planets. For Ceres and Vesta that is within 0.01 AU of JPL Horizons. The rocks drifting around Ceres and Vesta are invented, and the site says so.
+- The Sun's direction is chosen to light each planet well. It is not its real direction today.
 - Maps of the giant planets show cloud tops, where storms move, so their markers are only a guide.
 - The maps of Saturn, Uranus, Neptune and Venus's clouds are artist-made, based on NASA imagery, and are labelled that way.
 
@@ -83,7 +88,7 @@ The site uses relative paths, so it works at the root of a domain or in a subfol
 The processed files are in the repository, so you only need this to change them.
 
 ```bash
-npm run data:fetch && npm run data:build
+npm run data:fetch && npm run data:relief && npm run data:build
 ```
 
 If a download fails, the script names the file, where to get it and where to save it. It never substitutes another image. `npm run images` retakes the preview images from a running preview server.
@@ -93,7 +98,7 @@ If a download fails, the script names the file, where to get it and where to sav
 ```
 src/astro/     time zones and positions
 src/sky/       Belfast sky and its controls
-src/planets/   globes, textures, facts panel, markers
+src/planets/   globes, asteroid belt, textures, facts panel, markers
 src/map/       coordinate conversion and flat map
 src/tour/      guided tour
 src/data/      all text, facts, stars and credits

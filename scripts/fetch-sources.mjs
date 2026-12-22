@@ -3,9 +3,9 @@
 // put it, then exits with an error. It never substitutes another texture.
 import { mkdir, writeFile, access } from 'node:fs/promises';
 
-const wms = (map, layer, w) =>
+const wms = (map, layer, w, format = 'jpeg') =>
   `https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/${map}_simp_cyl.map&service=WMS&version=1.1.1&request=GetMap` +
-  `&layers=${layer}&styles=&srs=EPSG:4326&bbox=-180,-90,180,90&width=${w}&height=${w / 2}&format=image/jpeg`;
+  `&layers=${layer}&styles=&srs=EPSG:4326&bbox=-180,-90,180,90&width=${w}&height=${w / 2}&format=image/${format}${format === 'png' ? '&transparent=true' : ''}`;
 const sss = (f) => `https://www.solarsystemscope.com/textures/download/${f}`;
 const gaz = (p) => `https://asc-planetarynames-data.s3.us-west-2.amazonaws.com/${p}_nomenclature_center_pts.kmz`;
 const d3c = (f) => `https://raw.githubusercontent.com/ofrohn/d3-celestial/master/data/${f}`;
@@ -18,6 +18,8 @@ const FILES = {
   'earth.jpg': wms('earth/earth', 'MODIS', 4096),
   'moon.jpg': wms('earth/moon', 'LROC_WAC', 2048),
   'jupiter.jpg': wms('jupiter/jupiter', 'CASSINI', 4096),
+  'ceres.png': wms('asteroid_belt/ceres', 'Ceres_FC_global', 4096, 'png'),
+  'vesta.png': wms('asteroid_belt/vesta', 'Dawn_HAMO_global', 4096, 'png'),
   'venus-clouds.jpg': sss('4k_venus_atmosphere.jpg'),
   'saturn.jpg': sss('8k_saturn.jpg'),
   'saturn-ring.png': sss('8k_saturn_ring_alpha.png'),
@@ -29,6 +31,10 @@ const FILES = {
   'MERCURY.kmz': gaz('MERCURY'),
   'VENUS.kmz': gaz('VENUS'),
   'MARS.kmz': gaz('MARS'),
+  'CERES.kmz': gaz('CERES'),
+  'VESTA.kmz': gaz('VESTA'),
+  // 102 MB: orbits of every numbered asteroid. Only the first 10,000 are used.
+  'asteroids.txt': 'https://ssd.jpl.nasa.gov/dat/ELEMENTS.NUMBR',
   'ne_elevation.json': ne('ne_10m_geography_regions_elevation_points.geojson'),
   'ne_points.json': ne('ne_10m_geography_regions_points.geojson'),
   'ne_places.json': ne('ne_50m_populated_places_simple.geojson'),

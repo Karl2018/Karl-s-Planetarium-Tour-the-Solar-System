@@ -92,9 +92,7 @@ const tests = {
     await page.keyboard.press('ArrowLeft');
     await page.keyboard.press('Tab');
     await page.keyboard.press('Enter');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowDown');
-    await page.keyboard.press('ArrowDown');
+    for (let i = 0; i < 3; i++) await page.keyboard.press('ArrowDown');
     await page.keyboard.press('Enter');
     await page.getByRole('heading', { name: 'Mars', exact: true }).waitFor();
     await page.locator('#facts').getByRole('button', { name: 'Olympus Mons' }).focus();
@@ -124,6 +122,23 @@ const tests = {
     await page.waitForTimeout(300);
     assert.match(await page.textContent('#readout'), /Centre: 18\.7° N, 133\.8° W \(226\.2° E\)/);
     await audit(page, 'flat map');
+    return page;
+  },
+  async 'the asteroid belt opens on real orbits, then shows Ceres and Vesta'() {
+    const page = await open({ ...DESK, reducedMotion: 'reduce' }, '?planet=asteroid-belt');
+    await page.locator('#status', { hasText: 'Real orbits to scale' }).waitFor();
+    assert.equal(await button(page, 'Flat map').count(), 0);
+    await audit(page, 'belt overview');
+    await button(page, 'Ceres').click();
+    await page.locator('.marker:not([hidden])', { hasText: 'Ahuna Mons' }).waitFor();
+    // Choosing a place on the other world goes there.
+    await page.locator('#facts').getByRole('button', { name: 'Marcia' }).click();
+    await page.locator('.marker.on:not([hidden])', { hasText: 'Marcia' }).waitFor();
+    assert.equal(await page.textContent('#map-label'), 'Vesta, asteroid');
+    await button(page, 'Flat map').click();
+    await page.locator('#readout', { hasText: 'Centre' }).waitFor();
+    await button(page, 'Belt').click();
+    await page.locator('#status', { hasText: 'Real orbits to scale' }).waitFor();
     return page;
   },
   async 'Venus switches between radar and clouds'() {

@@ -6,6 +6,11 @@
     { "planet": "venus", "caption": "Venus is nearly Earth's twin in size, but its clouds hide a crushing, furnace-hot surface." },
     { "planet": "earth", "caption": "Home. From space, the oceans stand out first." },
     { "planet": "mars", "caption": "Mars is a cold desert with giant volcanoes, and signs that water once flowed there." },
+    { "planet": "asteroid-belt", "caption": "Each dot is a real asteroid, on its real path around the Sun, between Mars and Jupiter.", "halfway": "ceres",
+      "worlds": {
+        "ceres": "Ceres is a dwarf planet, and by far the biggest thing in the belt.",
+        "vesta": "Vesta is the largest true asteroid, still scarred by two enormous impacts."
+      } },
     { "planet": "jupiter", "caption": "Jupiter is the giant of the family. There is no ground here, only cloud above ever deeper gas and liquid." },
     { "planet": "saturn", "caption": "Saturn's rings look solid from here, but they are countless separate pieces in orbit." },
     { "planet": "uranus", "caption": "Uranus rolls around the Sun on its side." },

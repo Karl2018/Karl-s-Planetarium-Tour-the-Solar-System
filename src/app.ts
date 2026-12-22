@@ -4,7 +4,7 @@ import { SkyView, type Star } from './sky/SkyView';
 import { SkyUi } from './sky/SkyUi';
 import { SpaceView } from './planets/SpaceView';
 import { PlanetUi } from './planets/PlanetUi';
-import { isPlanet, isGasOrIce, LAYERS, planetFacts, type Feature, type MapLayer, type PlanetId } from './planets/config';
+import { isPlanet, isGasOrIce, LAYERS, planetFacts, scaleNote, type Feature, type MapLayer, type PlanetId } from './planets/config';
 import { asset, loadBlob, textureUrl } from './planets/textures';
 import { MapView } from './map/MapView';
 import { STOPS, Tour } from './tour/Tour';
@@ -13,9 +13,11 @@ import { closePanel } from './ui/panel';
 import { planetMenu } from './ui/menu';
 import { $, announce, h, reducedMotion } from './ui/dom';
 
-const SCALE_NOTE = 'Sizes and distances are compressed, not to scale';
 const MAP_NOTE = 'Flat maps stretch the areas near the poles';
-const caption = (id: PlanetId) => STOPS.find((s) => s.planet === id)!.caption;
+const caption = (id: PlanetId, layer?: MapLayer) => {
+  const stop = STOPS.find((s) => s.planet === id)!;
+  return stop.worlds?.[layer?.id ?? ''] ?? stop.caption;
+};
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export class App {
@@ -42,7 +44,11 @@ export class App {
     this.skyUi = new SkyUi(this.sky, (body) => this.explore(body.toLowerCase() as PlanetId));
     this.space = new SpaceView(renderer, stars);
     this.ui = new PlanetUi({
-      layer: (l) => { this.userTouched(); this.setLayer(l); },
+      layer: (l) => {
+        this.userTouched();
+        if (l.overview) this.setView('globe'); // the overview has no flat map
+        this.setLayer(l);
+      },
       view: (v) => { this.userTouched(); this.setView(v); },
       feature: (f) => { this.userTouched(); this.openFeature(f); },
     });
@@ -55,6 +61,7 @@ export class App {
         this.space.spinning = true;
         this.space.goTo(this.ui.planet, true);
       },
+      halfway: (layer) => { const l = LAYERS[this.ui.planet].find((x) => x.id === layer); if (l) this.setLayer(l); },
       settled: () => !this.space.flying && !this.loading,
       exit: () => this.showSky(),
     });
@@ -111,9 +118,11 @@ export class App {
       : '3D planet. Use the arrow keys to turn it, and plus and minus to zoom.');
     if (mode === 'planet') {
       closePanel();
-      $('status').textContent = this.ui.view === 'map' ? MAP_NOTE : SCALE_NOTE;
+      this.setStatus();
     }
   }
+
+  private setStatus() { $('status').textContent = this.ui.view === 'map' ? MAP_NOTE : scaleNote(this.ui.layer); }
 
   private refreshHeader() {
     this.skyButton.hidden = this.mode === 'sky' || this.tour.active;
@@ -201,24 +210,33 @@ export class App {
   // --- planets --------------------------------------------------------------
 
   private arrive(id: PlanetId, fly: boolean) {
-    this.ui.show(id, LAYERS[id][0], caption(id));
+    const layer = this.firstLayer(id);
+    this.ui.show(id, layer, caption(id, layer));
     this.space.spinning = true;
     this.map.cloudMap = isGasOrIce(id);
     this.measure();
+    this.space.prepare(id, layer);
     this.space.goTo(id, fly);
     if (this.ui.view === 'map') this.map.reset();
     this.setUrl(id);
-    announce(`${planetFacts(id).name}. ${caption(id)}`);
+    announce(`${planetFacts(id).name}. ${caption(id, layer)}`);
     const next = STOPS[STOPS.findIndex((s) => s.planet === id) + 1];
-    return this.setLayer(LAYERS[id][0]).then(() => { if (this.tour.active && next) this.space.preload(next.planet); });
+    return this.setLayer(layer).then(() => { if (this.tour.active && next) this.space.preload(next.planet); });
   }
+
+  /** The belt overview has no flat map, so the map view opens on Ceres. */
+  private firstLayer(id: PlanetId) { return LAYERS[id].find((l) => !(l.overview && this.ui.view === 'map'))!; }
 
   private async setLayer(layer: MapLayer) {
     const id = this.ui.planet;
+    const changed = this.ui.layer !== layer;
     const ticket = ++this.request;
     this.ui.layer = layer;
     this.ui.renderBar();
-    if (!layer.markers) this.ui.select(null);
+    this.setStatus();
+    if (changed) { $('caption').textContent = caption(id, layer); if (layer.body) announce(caption(id, layer)); }
+    this.measure();
+    if (!layer.markers || (this.ui.selected?.layer && this.ui.selected.layer !== layer.id)) this.ui.select(null);
     const current = () => ticket === this.request;
     this.loading = true;
     // Only show the progress box if loading takes long enough to notice.
@@ -230,7 +248,13 @@ export class App {
         const blob = await loadBlob(textureUrl(layer), progress);
         if (current()) await this.map.setImage(blob);
       } else {
+        const before = this.space.planets[id].radius;
         await this.space.setLayer(id, layer, progress);
+        // Moving between worlds in the belt: fly in, then turn to any place that was asked for.
+        if (current() && this.mode === 'planet' && this.space.planets[id].radius !== before) {
+          if (this.ui.selected) { this.space.goTo(id, false); this.space.face(this.ui.selected.lon, this.ui.selected.lat); }
+          else if (changed) this.space.approach();
+        }
       }
     } catch (e) {
       console.error(e);
@@ -246,19 +270,21 @@ export class App {
     this.ui.view = view;
     document.body.dataset.view = view;
     this.measure();
-    $('status').textContent = view === 'map' ? MAP_NOTE : SCALE_NOTE;
     if (view === 'map') this.map.reset();
     else this.map.setImage(null); // free the memory
     this.setUrl(this.ui.planet);
     announce(view === 'map' ? 'Flat map' : 'Globe');
-    this.setLayer(this.ui.layer);
+    this.setLayer(view === 'map' && this.ui.layer.overview ? this.firstLayer(this.ui.planet) : this.ui.layer);
   }
 
   private openFeature(f: Feature) {
-    if (!this.ui.layer.markers) this.setLayer(LAYERS[this.ui.planet][0]);
+    const home = f.layer ? LAYERS[this.ui.planet].find((l) => l.id === f.layer)! : this.ui.layer.markers ? this.ui.layer : LAYERS[this.ui.planet][0];
+    const moving = home !== this.ui.layer;
+    if (moving) this.setLayer(home);
     this.ui.select(f);
     this.space.spinning = false;
-    this.space.face(f.lon, f.lat);
+    // Another world in the belt has to load first: setLayer turns to the place when it is ready.
+    if (!(moving && f.layer)) this.space.face(f.lon, f.lat);
     if (this.ui.view === 'map') this.map.face(f.lon, f.lat);
   }
 

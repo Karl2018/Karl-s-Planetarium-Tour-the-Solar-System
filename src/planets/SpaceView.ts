@@ -2,19 +2,21 @@ import * as THREE from 'three';
 import { starPoints, type Star } from '../sky/SkyView';
 import { reducedMotion } from '../ui/dom';
 import { lonLatToVector } from '../map/coords';
-import { ATMOSPHERE, LAYERS, planetFacts, PLANETS, type MapLayer, type PlanetId } from './config';
-import { asset, globeTexture, loadBlob, textureUrl } from './textures';
+import { ATMOSPHERE, LAYERS, planetFacts, PLANETS, reliefOf, type MapLayer, type PlanetId } from './config';
+import { asset, globeTexture, heightAt, heightField, loadBlob, reliefUrl, small, textureUrl, type HeightField } from './textures';
+import { Belt, OVERVIEW_RADIUS } from './Belt';
 
 const RAD = Math.PI / 180;
 const FOV = 40;
 const ARRIVAL_AZ = 0.5;
 /** Longitude facing the visitor on arrival. */
-const OPENING_LON: Record<PlanetId, number> = { mercury: 175, venus: 5, earth: -10, mars: -95, jupiter: 118, saturn: -15, uranus: 0, neptune: 22 };
+const OPENING_LON: Record<PlanetId, number> = { mercury: 175, venus: 5, earth: -10, mars: -95, 'asteroid-belt': -100, jupiter: 118, saturn: -15, uranus: 0, neptune: 22 };
 /** Distances covered by the ring texture, in km from Saturn's centre (checked against the Cassini Division). */
 const RING_KM = [70280, 140730];
 
 /** Radii are compressed (square root of true size) so every planet is visible. */
-export const displayRadius = (id: PlanetId) => Math.sqrt(planetFacts(id).physical.equatorialRadiusKm / 6378.137);
+export const displayRadius = (id: PlanetId) => squash(planetFacts(id).physical.equatorialRadiusKm);
+function squash(km: number) { return Math.sqrt(km / 6378.137); }
 
 /**
  * NASA lists tilts above 90 degrees for planets that spin backwards. The maps put
@@ -29,10 +31,12 @@ interface Planet {
   id: PlanetId;
   radius: number;
   root: THREE.Group;
+  tilt: THREE.Group;
   /** Rotates with the planet: markers and maps are fixed to it. */
   spinner: THREE.Group;
   globe: THREE.Mesh<THREE.SphereGeometry, THREE.MeshStandardMaterial>;
   layer: MapLayer | null;
+  heights: HeightField | null;
 }
 interface Orbit { target: THREE.Vector3; az: number; el: number; dist: number }
 
@@ -49,7 +53,12 @@ export class SpaceView {
   private orbit: Orbit = { target: new THREE.Vector3(), az: 0.4, el: 0.2, dist: 6 };
   private flight: { from: Orbit; to: Orbit; t: number; seconds: number; hop: number; done?: () => void } | null = null;
   private stars: ReturnType<typeof starPoints>;
-  private light = new THREE.DirectionalLight('#fff6ea', 3.1);
+  private light = new THREE.DirectionalLight('#fff6ea', 3.9);
+  /** Faint light from the camera, so that the night side can still be explored. */
+  private fill = new THREE.DirectionalLight('#9fb8e8', 0.42);
+  /** Direction of the Sun. It stays put while the visitor looks round a planet. */
+  private sun = { az: -0.5, el: 0.42, toAz: -0.5 };
+  private belt = new Belt();
   private width = 1;
   private height = 1;
   /** Screen edges covered by panels, in pixels; the planet is centred in what is left. */
@@ -62,13 +71,16 @@ export class SpaceView {
     // Drawn with the solid objects, before the planets, so that planets cover it.
     this.stars.material.transparent = false;
     this.stars.renderOrder = -1;
-    this.scene.add(this.stars, this.light, this.light.target, new THREE.AmbientLight('#9fb4d8', 0.28));
+    this.scene.add(this.stars, this.light, this.light.target, this.fill, this.fill.target, new THREE.AmbientLight('#9fb4d8', 0.1));
     let x = 0;
     PLANETS.forEach((id, i) => {
       const radius = displayRadius(id);
-      x += (i ? displayRadius(PLANETS[i - 1]) : 0) + radius + 16;
+      // The belt's overview reaches past Jupiter's orbit, so it needs more room.
+      const room = (p: PlanetId) => (p === 'asteroid-belt' ? 14 : displayRadius(p));
+      x += (i ? room(PLANETS[i - 1]) : 0) + room(id) + 16;
       this.planets[id] = this.makePlanet(id, radius, new THREE.Vector3(x, Math.sin(i * 1.7) * 2.5, Math.cos(i * 2.1) * 7));
     });
+    this.planets['asteroid-belt'].root.add(this.belt.overview, this.belt.rocks);
   }
 
   private makePlanet(id: PlanetId, radius: number, position: THREE.Vector3): Planet {
@@ -105,30 +117,61 @@ export class SpaceView {
       air.scale.set(radius * 1.05, radius * oblate * 1.05, radius * 1.05);
       tilt.add(air);
     }
-    if (id === 'saturn') tilt.add(this.makeRings(radius, p.equatorialRadiusKm));
+    if (id === 'saturn') this.makeRings(tilt, globe, radius, p.equatorialRadiusKm, oblate);
     this.scene.add(root);
-    return { id, radius, root, spinner, globe, layer: null };
+    return { id, radius, root, tilt, spinner, globe, layer: null, heights: null };
   }
 
-  private makeRings(radius: number, planetKm: number) {
+  /** Rings, with the planet's shadow on them and their shadow on the planet. */
+  private makeRings(tilt: THREE.Group, globe: Planet['globe'], radius: number, planetKm: number, oblate: number) {
     const [inner, outer] = RING_KM.map((km) => (km / planetKm) * radius);
     const geo = new THREE.RingGeometry(inner, outer, 180, 1);
     const pos = geo.getAttribute('position');
     const uv = geo.getAttribute('uv') as THREE.BufferAttribute;
     for (let i = 0; i < pos.count; i++) uv.setXY(i, (Math.hypot(pos.getX(i), pos.getY(i)) - inner) / (outer - inner), 0.5);
     const mat = new THREE.MeshBasicMaterial({ transparent: true, side: THREE.DoubleSide, depthWrite: false, opacity: 0 });
+    const shared = {
+      uSun: this.sunDirection, uCentre: { value: new THREE.Vector3() }, uPole: { value: new THREE.Vector3(0, 1, 0) },
+      uRing: { value: null as THREE.Texture | null }, uSize: { value: new THREE.Vector4(inner, outer, radius, oblate) },
+    };
+    const head = 'uniform vec3 uSun, uCentre, uPole; uniform sampler2D uRing; uniform vec4 uSize; varying vec3 vWorld;\n';
+    const patch = (m: THREE.Material, code: string) => {
+      m.onBeforeCompile = (s) => {
+        Object.assign(s.uniforms, shared);
+        s.vertexShader = 'varying vec3 vWorld;\n' + s.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n vWorld = (modelMatrix * vec4(transformed, 1.0)).xyz;');
+        s.fragmentShader = head + s.fragmentShader.replace('#include <map_fragment>', `#include <map_fragment>\n${code}`);
+      };
+    };
+    patch(globe.material, `{
+      vec3 q = vWorld - uCentre;
+      float t = -dot(q, uPole) / dot(uSun, uPole);
+      float r = (length(q + uSun * t) - uSize.x) / (uSize.y - uSize.x);
+      if (t > 0.0 && r > 0.0 && r < 1.0) diffuseColor.rgb *= 1.0 - 0.8 * texture2D(uRing, vec2(r, 0.5)).a;
+    }`);
+    // Stretch space along the pole so that the flattened planet becomes a ball.
+    patch(mat, `{
+      vec3 q = vWorld - uCentre, s = uSun;
+      q += uPole * dot(q, uPole) * (1.0 / uSize.w - 1.0);
+      s = normalize(s + uPole * dot(s, uPole) * (1.0 / uSize.w - 1.0));
+      float along = dot(q, s);
+      if (along < 0.0) diffuseColor.rgb *= mix(0.06, 1.0, smoothstep(uSize.z * 0.985, uSize.z * 1.015, length(q - s * along)));
+    }`);
+    this.ringUniforms = shared;
     new THREE.TextureLoader().loadAsync(asset('textures/2k/saturn-ring.webp')).then((t) => {
       t.colorSpace = THREE.SRGBColorSpace;
       t.anisotropy = 8;
       mat.map = t;
+      shared.uRing.value = t;
       mat.opacity = 1;
       mat.color.set('#ffffff').multiplyScalar(1.5);
       mat.needsUpdate = true;
     }, () => { this.ringsFailed = true; });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.rotation.x = -Math.PI / 2;
-    return mesh;
+    tilt.add(mesh);
   }
+  private sunDirection = { value: new THREE.Vector3(0, 0, 1) };
+  private ringUniforms: { uCentre: { value: THREE.Vector3 }; uPole: { value: THREE.Vector3 } } | null = null;
   ringsFailed = false;
   private leaving: PlanetId = 'earth';
 
@@ -137,27 +180,100 @@ export class SpaceView {
   /** Put a map on a globe, loading it first if needed. */
   async setLayer(id: PlanetId, layer: MapLayer, onProgress: (f: number) => void) {
     const p = this.planets[id];
+    if (id === this.focus) this.wanted = layer;
     this.recent = [id, ...this.recent.filter((x) => x !== id)];
-    if (p.layer === layer) { onProgress(1); return; }
-    const texture = await globeTexture(await loadBlob(textureUrl(layer), onProgress), this.renderer);
-    p.globe.material.map?.dispose();
-    p.globe.material.map = texture;
-    p.globe.material.color.set('#ffffff');
-    p.globe.material.needsUpdate = true;
+    if (p.layer === layer) { onProgress(1); this.showWorld(p, layer); return; }
+    if (layer.overview) {
+      await this.belt.load(onProgress);
+      if (this.wanted === layer) this.showWorld(p, layer);
+      return;
+    }
+    const [texture, relief] = await Promise.all([
+      loadBlob(textureUrl(layer), onProgress).then((b) => globeTexture(b, this.renderer)),
+      layer.relief ? Promise.all([
+        loadBlob(reliefUrl(layer.relief, 'normal')).then((b) => globeTexture(b, this.renderer, false)),
+        loadBlob(reliefUrl(layer.relief, 'height')).then(async (b) => ({ map: await globeTexture(b, this.renderer, false), field: await heightField(b) })),
+      ]) : null,
+    ]);
+    // A later choice may have overtaken this one while it was loading.
+    if (this.wanted !== layer && id === this.focus) {
+      for (const t of [texture, relief?.[0], relief?.[1].map]) t?.dispose();
+      return;
+    }
+    const m = p.globe.material;
+    this.clear(p);
+    m.map = texture;
+    const r = reliefOf(layer);
+    if (relief && r) {
+      const [lo, hi] = [r.lowKm, r.highKm].map((km) => (km * r.times) / r.radiusKm);
+      m.normalMap = relief[0];
+      m.displacementMap = relief[1].map;
+      m.displacementBias = lo;
+      m.displacementScale = hi - lo;
+      p.heights = { ...relief[1].field, lo, hi };
+      p.globe.geometry = this.fineSphere ??= new THREE.SphereGeometry(1, small ? 256 : 512, small ? 128 : 256);
+    }
+    m.color.set('#ffffff');
+    m.needsUpdate = true;
     p.layer = layer;
+    this.showWorld(p, layer);
     // Keep graphics memory in check: only the last three planets stay loaded.
     for (const old of this.recent.splice(3)) {
-      const m = this.planets[old].globe.material;
-      m.map?.dispose();
-      m.map = null;
-      m.color.set('#2a3444');
-      m.needsUpdate = true;
+      this.clear(this.planets[old]);
+      this.planets[old].globe.material.color.set('#2a3444');
       this.planets[old].layer = null;
     }
   }
+  private wanted: MapLayer | null = null;
+  private fineSphere: THREE.SphereGeometry | null = null;
+
+  private clear(p: Planet) {
+    const m = p.globe.material;
+    for (const k of ['map', 'normalMap', 'displacementMap'] as const) { m[k]?.dispose(); m[k] = null; }
+    m.displacementBias = m.displacementScale = 0;
+    m.needsUpdate = true;
+    p.heights = null;
+  }
+
+  /** Choose which world the belt shows before flying there. */
+  prepare(id: PlanetId, layer: MapLayer) {
+    const p = this.planets[id];
+    if (id !== 'asteroid-belt') return;
+    if (layer.body && p.layer !== layer) { this.clear(p); p.globe.material.color.set('#2a3444'); p.layer = null; }
+    this.showWorld(p, layer);
+  }
+
+  /** In the belt, swap between the overview, Ceres and Vesta. */
+  private showWorld(p: Planet, layer: MapLayer) {
+    if (p.id !== 'asteroid-belt') return;
+    this.belt.overview.visible = !!layer.overview;
+    this.belt.rocks.visible = p.spinner.visible = !layer.overview;
+    p.radius = layer.body ? squash(layer.body.radiusKm) : OVERVIEW_RADIUS;
+    if (layer.body) {
+      p.spinner.scale.set(p.radius, p.radius * layer.body.flattening, p.radius);
+      p.tilt.rotation.z = -layer.body.tilt * RAD;
+      this.belt.rocks.scale.setScalar(p.radius);
+    }
+  }
+  private get overview() { return this.focus === 'asteroid-belt' && this.belt.overview.visible; }
+
+  /** Fly in from further out, past the drifting rocks. */
+  approach() {
+    this.goTo(this.focus, false);
+    if (reducedMotion.matches) return;
+    const to = this.snapshot();
+    this.orbit.dist *= this.overview ? 1.7 : 5;
+    this.orbit.az -= 0.9;
+    this.orbit.el += this.overview ? 0.5 : 0.15;
+    this.flight = { from: this.snapshot(), to, t: 0, seconds: 3.6, hop: 0 };
+  }
 
   /** Quietly download the next planet's map while the visitor reads. */
-  preload(id: PlanetId) { loadBlob(textureUrl(LAYERS[id][0])).catch(() => { /* retried on arrival */ }); }
+  preload(id: PlanetId) {
+    const l = LAYERS[id][0];
+    const urls = l.overview ? [asset('data/belt.bin')] : [textureUrl(l), ...(l.relief ? [reliefUrl(l.relief, 'normal'), reliefUrl(l.relief, 'height')] : [])];
+    for (const u of urls) loadBlob(u).catch(() => { /* retried on arrival */ });
+  }
 
   // --- camera ---------------------------------------------------------------
 
@@ -183,10 +299,12 @@ export class SpaceView {
     this.focus = id;
     // Arrive with a well-known feature facing the camera.
     if (!same || !fly) this.planets[id].spinner.rotation.y = ARRIVAL_AZ - (OPENING_LON[id] + 90) * RAD;
-    const to: Orbit = { target: this.planets[id].root.position.clone(), az: ARRIVAL_AZ, el: id === 'saturn' ? 0.32 : 0.16, dist: this.fitDistance(id) };
+    const to: Orbit = { target: this.planets[id].root.position.clone(), az: ARRIVAL_AZ, el: id === 'saturn' ? 0.32 : id === 'asteroid-belt' && this.belt.overview.visible ? 0.55 : 0.16, dist: this.fitDistance(id) };
+    this.sun.toAz = ARRIVAL_AZ - 1;
     if (!fly || reducedMotion.matches) {
       this.flight = null;
       this.orbit = to;
+      this.sun.az = this.sun.toAz;
       done?.();
       return;
     }
@@ -201,6 +319,7 @@ export class SpaceView {
     const earth = this.planets.earth;
     const up = this.surfaceNormal('earth', -5.93, 54.597);
     const start: Orbit = { target: earth.root.position.clone(), az: Math.atan2(up.x, up.z), el: Math.asin(up.y), dist: earth.radius * 1.35 };
+    this.sun.az = this.sun.toAz = start.az - 0.8;
     const end: Orbit = { ...start, target: start.target.clone(), el: 0.5, dist: this.fitDistance('earth', 0.3) };
     if (reducedMotion.matches) { this.orbit = end; done(); return; }
     this.orbit = start;
@@ -222,7 +341,9 @@ export class SpaceView {
     const from = this.snapshot();
     const az = Math.atan2(n.x, n.z);
     const to = { ...this.snapshot(), az: from.az + Math.atan2(Math.sin(az - from.az), Math.cos(az - from.az)), el: clamp(Math.asin(n.y), -1.45, 1.45) };
-    if (reducedMotion.matches) { this.orbit = to; return; }
+    // Bring the light round too, low from one side so that the ground casts shape.
+    this.sun.toAz = to.az - 1;
+    if (reducedMotion.matches) { this.orbit = to; this.sun.az = this.sun.toAz; return; }
     this.flight = { from, to, t: 0, seconds: 1.2, hop: 0 };
   }
 
@@ -248,6 +369,7 @@ export class SpaceView {
   zoom(factor: number) {
     this.takeControl();
     const r = this.planets[this.focus].radius;
+    if (this.overview) { this.orbit.dist = clamp(this.orbit.dist / factor, 1.5, this.fitDistance(this.focus) * 1.8); return; }
     const height = (this.orbit.dist - r) / factor;
     this.orbit.dist = r + clamp(height, r * 0.25, this.fitDistance(this.focus) * 2.2 - r);
   }
@@ -285,7 +407,23 @@ export class SpaceView {
     cam.setViewOffset(this.width, this.height, this.shown.right / 2, this.shown.bottom / 2 - 14, this.width, this.height);
     cam.updateMatrixWorld();
 
-    this.light.position.set(-1.5, 0.9, 1.5).applyQuaternion(cam.quaternion).multiplyScalar(60).add(target);
+    this.sun.az += Math.atan2(Math.sin(this.sun.toAz - this.sun.az), Math.cos(this.sun.toAz - this.sun.az)) * (reducedMotion.matches ? 1 : 1 - Math.exp(-dt * 2.2));
+    const s = this.sun;
+    this.sunDirection.value.set(Math.sin(s.az) * Math.cos(s.el), Math.sin(s.el), Math.cos(s.az) * Math.cos(s.el));
+    this.light.position.copy(this.sunDirection.value).multiplyScalar(60).add(target);
+    this.fill.position.copy(cam.position);
+    this.fill.target.position.copy(target);
+    this.fill.target.updateMatrixWorld();
+    if (this.ringUniforms) {
+      const saturn = this.planets.saturn;
+      this.ringUniforms.uCentre.value.copy(saturn.root.position);
+      this.ringUniforms.uPole.value.set(0, 1, 0).applyQuaternion(saturn.tilt.quaternion);
+    }
+    const home = this.planets['asteroid-belt'].root;
+    if (home.visible) {
+      this.belt.textScale = (2 * Math.tan((FOV / 2) * RAD)) / this.height;
+      this.belt.update(dt, (this.height * pixelRatio) / 2 / Math.tan((FOV / 2) * RAD), cam.position.clone().sub(home.position));
+    }
     this.light.target.position.copy(target);
     this.light.target.updateMatrixWorld();
     this.stars.position.copy(cam.position);
@@ -295,7 +433,7 @@ export class SpaceView {
   /** Where a surface point is on screen, and whether it faces the camera. */
   project(lon: number, lat: number) {
     const p = this.planets[this.focus];
-    const v = new THREE.Vector3(...lonLatToVector(lon, lat)).applyMatrix4(p.spinner.matrixWorld);
+    const v = new THREE.Vector3(...lonLatToVector(lon, lat)).multiplyScalar(1 + (p.heights ? heightAt(p.heights, lon, lat) : 0)).applyMatrix4(p.spinner.matrixWorld);
     const n = v.clone().sub(p.root.position).normalize();
     const visible = n.dot(this.camera.position.clone().sub(v).normalize()) > 0.12;
     v.project(this.camera);

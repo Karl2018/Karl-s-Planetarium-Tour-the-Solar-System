@@ -243,6 +243,67 @@
       "source": "https://science.nasa.gov/mars/facts/"
     }
   },
+  "asteroid-belt": {
+    "name": "Asteroid belt",
+    "position": "Between Mars and Jupiter",
+    "physical": {
+      "equatorialRadiusKm": 482.1,
+      "polarRadiusKm": 445.94,
+      "axialTiltDeg": 4,
+      "rotationHours": 9.07417,
+      "source": "https://ssd.jpl.nasa.gov/horizons/"
+    },
+    "figures": [
+      {
+        "label": "Where it is",
+        "value": "About 2 to 4 times as far from the Sun as Earth",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/planets/asteroidpage.html"
+      },
+      {
+        "label": "Time to orbit the Sun",
+        "value": "3 to 6 years for most",
+        "source": "https://nssdc.gsfc.nasa.gov/planetary/planets/asteroidpage.html"
+      },
+      {
+        "label": "Largest member",
+        "value": "Ceres, a dwarf planet about 940 km across",
+        "source": "https://science.nasa.gov/mission/dawn/science/ceres/"
+      },
+      {
+        "label": "Largest asteroid",
+        "value": "Vesta, about 530 km across",
+        "source": "https://science.nasa.gov/solar-system/asteroids/facts/"
+      },
+      {
+        "label": "Day on Ceres",
+        "value": "9 hours",
+        "source": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+      },
+      {
+        "label": "Year on Ceres",
+        "value": "4.6 Earth years",
+        "source": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "All the asteroids put together weigh less than Earth's Moon.",
+        "source": "https://science.nasa.gov/solar-system/asteroids/facts/"
+      },
+      {
+        "text": "Ceres, the largest object here, is a dwarf planet and may be about a quarter water.",
+        "source": "https://science.nasa.gov/dwarf-planets/ceres/facts/"
+      },
+      {
+        "text": "Jupiter's gravity has swept some orbits clear, leaving gaps in the belt.",
+        "source": "https://ssd.jpl.nasa.gov/diagrams/mb_hist.html"
+      }
+    ],
+    "surprise": {
+      "text": "You may have seen a piece of Vesta. About 6% of the meteorites found on Earth are thought to come from one ancient impact there.",
+      "source": "https://science.nasa.gov/mission/dawn/science/vesta/"
+    }
+  },
   "jupiter": {
     "name": "Jupiter",
     "position": "Fifth planet from the Sun",

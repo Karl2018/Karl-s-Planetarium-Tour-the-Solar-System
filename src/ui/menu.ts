@@ -1,7 +1,7 @@
 import { planetFacts, PLANETS, type PlanetId } from '../planets/config';
 import { h } from './dom';
 
-/** Button that opens a list of the eight planets. */
+/** Button that opens a list of the planets and the asteroid belt. */
 export function planetMenu(current: () => PlanetId | null, choose: (id: PlanetId) => void) {
   const list = h('ul', { hidden: true, id: 'planet-menu' });
   const button = h('button', { 'aria-expanded': 'false', 'aria-controls': 'planet-menu', onclick: () => toggle(!!list.hidden) }, 'Planets');

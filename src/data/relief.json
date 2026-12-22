@@ -1,0 +1,38 @@
+{
+  "mercury": {
+    "lowKm": -5.339,
+    "highKm": 4.136,
+    "times": 8,
+    "radiusKm": 2439.7
+  },
+  "venus": {
+    "lowKm": -1.963,
+    "highKm": 11.024,
+    "times": 12,
+    "radiusKm": 6051.8
+  },
+  "earth": {
+    "lowKm": 0,
+    "highKm": 6.066,
+    "times": 15,
+    "radiusKm": 6371
+  },
+  "mars": {
+    "lowKm": -7.864,
+    "highKm": 21.108,
+    "times": 6,
+    "radiusKm": 3389.5
+  },
+  "ceres": {
+    "lowKm": -7.232,
+    "highKm": 9.327,
+    "times": 2,
+    "radiusKm": 470
+  },
+  "vesta": {
+    "lowKm": -50.02,
+    "highKm": 30.854,
+    "times": 1,
+    "radiusKm": 262
+  }
+}

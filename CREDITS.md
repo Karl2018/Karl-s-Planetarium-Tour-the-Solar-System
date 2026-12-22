@@ -41,6 +41,49 @@ Generated from `src/data/credits.json` by `scripts/build-pages.mjs`. Edit that f
   - Source: <https://www.solarsystemscope.com/textures/>
   - Licence: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
   - Changes: resized and converted to WebP; the ring image was reduced to a strip.
+- **Ceres, Dawn framing camera mosaic**. Ceres globe and map.
+  - Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, served by USGS Astrogeology
+  - Source: <https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/asteroid_belt/ceres_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: resized and converted to WebP.
+- **Vesta, Dawn framing camera mosaic**. Vesta globe and map.
+  - Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, served by USGS Astrogeology
+  - Source: <https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/asteroid_belt/vesta_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: resized and converted to WebP. Brightened evenly, with unphotographed areas filled in plain grey.
+
+## Terrain heights
+
+- **Mercury MESSENGER elevation model**. Real terrain on the 3D globe.
+  - Credit: NASA / JHUAPL / Carnegie Institution of Washington / USGS Astrogeology
+  - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mercury_Messenger_USGS_DEM_Global_665m_v2.tif>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: sampled to 2048 x 1024 and exaggerated by the amount shown on screen.
+- **Venus Magellan topography**. Real terrain on the 3D globe.
+  - Credit: NASA / JPL / USGS Astrogeology
+  - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Venus_Magellan_Topography_Global_4641m_v02.tif>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: sampled to 2048 x 1024 and exaggerated by the amount shown on screen. Unmeasured strips, about 8% of the planet, are joined smoothly from either side.
+- **Terrain Tiles on AWS (Mapzen, now Tilezen)**. Real terrain on the 3D Earth.
+  - Credit: Global ETOPO1 terrain data from the U.S. National Oceanic and Atmospheric Administration; global GMTED2010 and SRTM terrain data courtesy of the U.S. Geological Survey; regional sources as listed in the attribution page
+  - Source: <https://github.com/tilezen/joerd/blob/master/docs/data-sources.md>
+  - Licence: [Attribution, terms vary by source](https://github.com/tilezen/joerd/blob/master/docs/attribution.md)
+  - Changes: reprojected, sampled to 2048 x 1024, sea floor flattened, and exaggerated by the amount shown on screen. Beyond 85 degrees north and south the last row is repeated.
+- **Mars Orbiter Laser Altimeter (MOLA) elevation model**. Real terrain on the 3D globe.
+  - Credit: NASA / GSFC / USGS Astrogeology
+  - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Mars_MGS_MOLA_DEM_mosaic_global_463m.tif>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: sampled to 2048 x 1024 and exaggerated by the amount shown on screen.
+- **Ceres Dawn elevation model**. Real terrain on the 3D globe.
+  - Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, served by USGS Astrogeology
+  - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: sampled to 2048 x 1024 and exaggerated by the amount shown on screen.
+- **Vesta Dawn elevation model**. Real terrain on the 3D globe.
+  - Credit: NASA/JPL-Caltech/UCLA/MPS/DLR/IDA, served by USGS Astrogeology
+  - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: sampled to 2048 x 1024. Not exaggerated.
 
 ## Sky data
 
@@ -54,6 +97,11 @@ Generated from `src/data/credits.json` by `scripts/build-pages.mjs`. Edit that f
   - Source: <https://github.com/ofrohn/d3-celestial>
   - Licence: [BSD 3-Clause](https://github.com/ofrohn/d3-celestial/blob/master/LICENSE)
   - Changes: combined into one file.
+- **JPL small-body orbits**. Paths of the asteroids in the belt view.
+  - Credit: NASA / JPL Solar System Dynamics
+  - Source: <https://ssd.jpl.nasa.gov/sb/elem_tables.html>
+  - Licence: [Data, cited as a source](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: kept those 2 to 4 AU from the Sun among the first 10,000 numbered, and packed into one small file.
 
 ## Places
 

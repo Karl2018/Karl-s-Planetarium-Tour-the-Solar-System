@@ -18,8 +18,8 @@ async function planets(list) {
     await page.goto(`${base}?planet=${id}`);
     await page.click('#facts .fold');
     await page.addStyleTag({ content: '.top, main, #markers { visibility: hidden !important }' });
-    await page.waitForSelector('.marker:not([hidden])', { state: 'attached' });
-    await page.waitForTimeout(500);
+    if (id !== 'asteroid-belt') await page.waitForSelector('.marker:not([hidden])', { state: 'attached' });
+    await page.waitForTimeout(id === 'asteroid-belt' ? 2500 : 500);
     await save(page, `public/images/${id}.jpg`);
   }
 }

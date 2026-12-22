@@ -214,5 +214,99 @@
       "origin": "Town in Bosnia-Herzegovina.",
       "link": "http://planetarynames.wr.usgs.gov/Feature/14300"
     }
+  },
+  "ceres": {
+    "Occator": {
+      "lat": 19.8193,
+      "lon360": 239.335,
+      "ptLon": -120.665,
+      "ptLat": 19.8193,
+      "diameterKm": 92,
+      "type": "Crater, craters",
+      "origin": "Roman agricultural deity of the harrowing.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15341"
+    },
+    "Ahuna Mons": {
+      "lat": -10.4778,
+      "lon360": 316.1996,
+      "ptLon": -43.8004,
+      "ptLat": -10.4778,
+      "diameterKm": 20,
+      "type": "Mons, montes",
+      "origin": "Sumi tribe (Nagaland, NE India) traditional post-harvest festival, signifies the celebration of the seasons harvest’s thanksgiving.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15409"
+    },
+    "Kerwan": {
+      "lat": -10.7666,
+      "lon360": 123.9873,
+      "ptLon": 123.9873,
+      "ptLat": -10.7666,
+      "diameterKm": 280,
+      "type": "Crater, craters",
+      "origin": "Hopi spirit of the sprouting maize (Arizona, SW USA).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15339"
+    },
+    "Dantu": {
+      "lat": 24.3018,
+      "lon360": 138.2256,
+      "ptLon": 138.2256,
+      "ptLat": 24.3018,
+      "diameterKm": 126,
+      "type": "Crater, craters",
+      "origin": "Ghanan god associated with the planting of the corn.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15335"
+    },
+    "Haulani": {
+      "lat": 5.8008,
+      "lon360": 10.7732,
+      "ptLon": 10.7732,
+      "ptLat": 5.8008,
+      "diameterKm": 34,
+      "type": "Crater, craters",
+      "origin": "Hau-lani; Hawaiian plant goddess.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15338"
+    }
+  },
+  "vesta": {
+    "Rheasilvia": {
+      "lat": -71.9506,
+      "lon360": 86.3031,
+      "ptLon": 86.3031,
+      "ptLat": -71.9506,
+      "diameterKm": 450,
+      "type": "Crater, craters",
+      "origin": "Rhea Silvia, Roman vestal virgin, mother of Romulus and Remus (c. 770 B.C.).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14886"
+    },
+    "Veneneia": {
+      "lat": -47.9317,
+      "lon360": 305.676,
+      "ptLon": -54.324,
+      "ptLat": -47.9317,
+      "diameterKm": 400,
+      "type": "Crater, craters",
+      "origin": "One of the first Roman vestal virgins.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14949"
+    },
+    "Marcia": {
+      "lat": 8.9786,
+      "lon360": 339.5479,
+      "ptLon": -20.4521,
+      "ptLat": 8.9786,
+      "diameterKm": 67.597,
+      "type": "Crater, craters",
+      "origin": "Roman vestal virgin (d. 113 B.C.).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14882"
+    },
+    "Divalia Fossae": {
+      "lat": -9.0527,
+      "lon360": 196.2305,
+      "ptLon": -163.7695,
+      "ptLat": -9.0527,
+      "diameterKm": 549.36798,
+      "type": "Fossa, fossae",
+      "origin": "Roman festival held on December 21 in honor of the goddess Angerona.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/14911"
+    }
   }
 }
