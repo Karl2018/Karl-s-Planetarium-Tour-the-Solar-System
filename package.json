@@ -1,6 +1,6 @@
 {
   "name": "belfast-night-sky-tour",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Interactive star map of the sky above Belfast, with a guided tour of the planets.",
   "scripts": {
     "dev": "npm run -s pages && vite",

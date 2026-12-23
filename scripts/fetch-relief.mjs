@@ -13,6 +13,8 @@ const MODELS = {
   mars: { url: `${USGS}Mars_MGS_MOLA_DEM_mosaic_global_463m.tif`, km: 0.001 },
   ceres: { url: `${USGS}Ceres_Dawn_FC_HAMO_DTM_DLR_Global_60ppd_Oct2016.tif`, km: 0.001 },
   vesta: { url: `${USGS}Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif`, km: 0.001 },
+  // Only the side New Horizons flew past has measured heights.
+  pluto: { url: `${USGS}Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif`, km: 0.001 },
 };
 const TILES = 'https://s3.amazonaws.com/elevation-tiles-prod/terrarium';
 

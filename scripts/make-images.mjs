@@ -18,8 +18,9 @@ async function planets(list) {
     await page.goto(`${base}?planet=${id}`);
     await page.click('#facts .fold');
     await page.addStyleTag({ content: '.top, main, #markers { visibility: hidden !important }' });
-    if (id !== 'asteroid-belt') await page.waitForSelector('.marker:not([hidden])', { state: 'attached' });
-    await page.waitForTimeout(id === 'asteroid-belt' ? 2500 : 500);
+    const overview = ['asteroid-belt', 'kuiper-belt', 'oort-cloud'].includes(id);
+    if (!overview) await page.waitForSelector('.marker:not([hidden])', { state: 'attached' });
+    await page.waitForTimeout(overview ? 2500 : 500);
     await save(page, `public/images/${id}.jpg`);
   }
 }
@@ -35,5 +36,5 @@ async function cover() {
   await page.waitForTimeout(1200);
   await save(page, 'public/og-image.jpg');
 }
-await Promise.all([planets(ids.slice(0, 4)), planets(ids.slice(4)), cover()]);
+await Promise.all([planets(ids.slice(0, 5)), planets(ids.slice(5)), cover()]);
 await browser.close();

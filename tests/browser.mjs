@@ -181,6 +181,40 @@ const tests = {
     await page.locator('#status', { hasText: 'Real orbits to scale' }).waitFor();
     return page;
   },
+  async 'the Kuiper Belt leads to Pluto'() {
+    const page = await open({ ...DESK, reducedMotion: 'reduce' }, '?planet=kuiper-belt');
+    await page.locator('#status', { hasText: '1 year passes each second' }).waitFor();
+    await audit(page, 'Kuiper Belt');
+    await button(page, 'Planets').click();
+    await page.locator('#planet-menu').getByRole('button', { name: 'Pluto' }).click();
+    await page.locator('.marker:not([hidden])', { hasText: 'Tombaugh Regio' }).waitFor();
+    await button(page, 'Flat map').click();
+    await page.locator('#readout', { hasText: 'Centre' }).waitFor();
+    // The Oort Cloud has no map, so going there from a flat map returns to 3D.
+    await button(page, 'Planets').click();
+    await page.locator('#planet-menu').getByRole('button', { name: 'Oort Cloud' }).click();
+    await page.locator('#reach', { hasText: 'AU' }).waitFor();
+    assert.equal(await page.evaluate(() => document.body.dataset.view), 'globe');
+    assert.equal(await button(page, 'Flat map').count(), 0);
+    return page;
+  },
+  async 'the view pulls back to the Oort Cloud and says it is a prediction'() {
+    const page = await open(PHONE, '?planet=oort-cloud');
+    const reach = async () => Number((await page.locator('#reach strong').textContent()).replace(/[^0-9]/g, ''));
+    await page.locator('#reach strong').waitFor();
+    assert.ok(await reach() < 1000);
+    await page.waitForFunction(() => Number(document.querySelector('#reach strong').textContent.replace(/[^0-9]/g, '')) >= 110000, null, { timeout: 60000 });
+    assert.equal(await page.textContent('#map-label'), 'Predicted, not yet seen');
+    assert.match(await page.textContent('#map-note'), /dots in the cloud are an illustration/);
+    await noOverflow(page);
+    await audit(page, 'Oort Cloud');
+    // Zooming in brings the planets back.
+    await page.locator('canvas').first().focus();
+    for (let i = 0; i < 6; i++) await page.keyboard.press('+');
+    await page.waitForTimeout(300);
+    assert.ok(await reach() < 100000);
+    return page;
+  },
   async 'Venus switches between radar and clouds'() {
     const page = await open({ ...PHONE, reducedMotion: 'reduce' }, '?planet=venus');
     await page.locator('.marker:not([hidden])').first().waitFor();

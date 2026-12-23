@@ -3,5 +3,6 @@
   "venus": ["Maxwell Montes", "Ishtar Terra", "Aphrodite Terra", "Maat Mons", "Beta Regio", "Alpha Regio", "Mead"],
   "mars": ["Olympus Mons", "Valles Marineris", "Hellas Planitia", "Syrtis Major Planum", "Elysium Mons", "Gale", "Jezero"],
   "ceres": ["Occator", "Ahuna Mons", "Kerwan", "Dantu", "Haulani"],
-  "vesta": ["Rheasilvia", "Veneneia", "Marcia", "Divalia Fossae"]
+  "vesta": ["Rheasilvia", "Veneneia", "Marcia", "Divalia Fossae"],
+  "pluto": ["Tombaugh Regio", "Sputnik Planitia", "Hillary Montes", "Tenzing Montes", "Wright Mons", "Burney"]
 }

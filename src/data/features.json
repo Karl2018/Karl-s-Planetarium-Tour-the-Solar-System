@@ -363,5 +363,14 @@
       "placement": "Its position is read from this map. The storm no longer exists.",
       "source": "https://science.nasa.gov/neptune/facts/"
     }
-  ]
+  ],
+  "kuiper-belt": [
+    {"name": "Tombaugh Regio", "layer": "pluto", "lat": 7.62, "lon": -176.78, "text": "The bright heart-shaped region, named after Clyde Tombaugh, who discovered Pluto.", "source": "https://planetarynames.wr.usgs.gov/Feature/15668"},
+    {"name": "Sputnik Planitia", "layer": "pluto", "lat": 19.51, "lon": 178.69, "text": "A vast glacier of nitrogen ice, named after the first artificial satellite.", "source": "https://science.nasa.gov/mission/new-horizons/"},
+    {"name": "Hillary Montes", "layer": "pluto", "lat": 3.26, "lon": 169.58, "text": "Mountains named after the New Zealand mountaineer Edmund Hillary.", "source": "https://planetarynames.wr.usgs.gov/Feature/15671"},
+    {"name": "Tenzing Montes", "layer": "pluto", "lat": -15.61, "lon": 177.38, "text": "Mountains named after the Sherpa mountaineer Tenzing Norgay.", "source": "https://planetarynames.wr.usgs.gov/Feature/15670"},
+    {"name": "Wright Mons", "layer": "pluto", "lat": -21.36, "lon": 173.24, "text": "A mountain about 165 km across, named after the Wright brothers.", "source": "https://planetarynames.wr.usgs.gov/Feature/15835"},
+    {"name": "Burney", "layer": "pluto", "lat": 45.68, "lon": 133.79, "text": "A crater about 296 km wide, named after Venetia Burney, who gave Pluto its name.", "source": "https://planetarynames.wr.usgs.gov/Feature/15680"}
+  ],
+  "oort-cloud": []
 }

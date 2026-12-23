@@ -63,8 +63,10 @@ export class MapView {
   /** Zoomed right out, the map fits the free area. */
   private get minSize() { return Math.min(this.freeWidth, (this.freeHeight - 84) * 2); }
 
-  reset() {
-    this.u = this.v = 0.5;
+  /** Zoom right out, with this longitude in the middle. */
+  reset(lon = 0) {
+    this.u = 0.5 + lon / 360;
+    this.v = 0.5;
     this.size = this.freeWidth < 760 ? this.minSize * 1.35 : this.minSize;
     this.settle();
     this.report();

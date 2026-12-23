@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Belfast Night Sky Tour | Interactive Star Map</title>
-  <meta name="description" content="See the real night sky above Belfast right now, with stars, constellations, the Moon and planets, then take a guided 3D tour of the eight planets and the asteroid belt.">
+  <meta name="description" content="See the real night sky above Belfast right now, with stars, constellations, the Moon and planets, then take a guided 3D tour of the planets, the asteroid belt, Pluto and the Oort Cloud.">
   <link rel="canonical" href="%SITE_URL%/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Belfast Night Sky Tour">
   <meta property="og:title" content="Belfast Night Sky Tour | Interactive Star Map">
-  <meta property="og:description" content="See the real night sky above Belfast right now, then take a guided 3D tour of the eight planets and the asteroid belt.">
+  <meta property="og:description" content="See the real night sky above Belfast right now, then take a guided 3D tour of the planets, the asteroid belt, Pluto and the Oort Cloud.">
   <meta property="og:url" content="%SITE_URL%/">
   <meta property="og:image" content="%SITE_URL%/og-image.jpg">
   <meta property="og:image:width" content="1200">
@@ -51,6 +51,7 @@
     </section>
     <p id="lift-caption" class="lift-caption"></p>
     <p id="map-label" class="map-label"></p>
+    <p id="reach" class="reach" hidden></p>
     <div id="loading" class="loading" hidden>
       <label id="loading-text" for="loading-bar">Loading map</label>
       <progress id="loading-bar" max="1" value="0"></progress>
@@ -64,9 +65,9 @@
     <h2>This page needs WebGL to draw the sky</h2>
     <p>Your browser has 3D graphics turned off or does not support them. Try turning on hardware acceleration in your browser settings, updating the browser, or opening this page on another device.</p>
     <p>You can still read about each planet:</p>
-    <ul><li><a href="./planets/mercury/">Mercury</a></li><li><a href="./planets/venus/">Venus</a></li><li><a href="./planets/earth/">Earth</a></li><li><a href="./planets/mars/">Mars</a></li><li><a href="./planets/asteroid-belt/">Asteroid belt</a></li><li><a href="./planets/jupiter/">Jupiter</a></li><li><a href="./planets/saturn/">Saturn</a></li><li><a href="./planets/uranus/">Uranus</a></li><li><a href="./planets/neptune/">Neptune</a></li></ul>
+    <ul><li><a href="./planets/mercury/">Mercury</a></li><li><a href="./planets/venus/">Venus</a></li><li><a href="./planets/earth/">Earth</a></li><li><a href="./planets/mars/">Mars</a></li><li><a href="./planets/asteroid-belt/">Asteroid belt</a></li><li><a href="./planets/jupiter/">Jupiter</a></li><li><a href="./planets/saturn/">Saturn</a></li><li><a href="./planets/uranus/">Uranus</a></li><li><a href="./planets/neptune/">Neptune</a></li><li><a href="./planets/kuiper-belt/">Kuiper Belt and Pluto</a></li><li><a href="./planets/oort-cloud/">Oort Cloud</a></li></ul>
   </div>
-  <noscript><div class="fallback"><h2>This page needs JavaScript to draw the sky</h2><p>Turn on JavaScript and reload the page. You can still read about each planet:</p><ul><li><a href="./planets/mercury/">Mercury</a></li><li><a href="./planets/venus/">Venus</a></li><li><a href="./planets/earth/">Earth</a></li><li><a href="./planets/mars/">Mars</a></li><li><a href="./planets/asteroid-belt/">Asteroid belt</a></li><li><a href="./planets/jupiter/">Jupiter</a></li><li><a href="./planets/saturn/">Saturn</a></li><li><a href="./planets/uranus/">Uranus</a></li><li><a href="./planets/neptune/">Neptune</a></li></ul></div></noscript>
+  <noscript><div class="fallback"><h2>This page needs JavaScript to draw the sky</h2><p>Turn on JavaScript and reload the page. You can still read about each planet:</p><ul><li><a href="./planets/mercury/">Mercury</a></li><li><a href="./planets/venus/">Venus</a></li><li><a href="./planets/earth/">Earth</a></li><li><a href="./planets/mars/">Mars</a></li><li><a href="./planets/asteroid-belt/">Asteroid belt</a></li><li><a href="./planets/jupiter/">Jupiter</a></li><li><a href="./planets/saturn/">Saturn</a></li><li><a href="./planets/uranus/">Uranus</a></li><li><a href="./planets/neptune/">Neptune</a></li><li><a href="./planets/kuiper-belt/">Kuiper Belt and Pluto</a></li><li><a href="./planets/oort-cloud/">Oort Cloud</a></li></ul></div></noscript>
   <script type="module" src="/src/main.ts"></script>
 </body>
 </html>

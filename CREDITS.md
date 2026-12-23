@@ -51,6 +51,11 @@ Generated from `src/data/credits.json` by `scripts/build-pages.mjs`. Edit that f
   - Source: <https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/asteroid_belt/vesta_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1>
   - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
   - Changes: resized and converted to WebP. Brightened evenly, with unphotographed areas filled in plain grey.
+- **Pluto, New Horizons global mosaic**. Pluto globe and map.
+  - Credit: NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute / Lunar and Planetary Institute, served by USGS Astrogeology
+  - Source: <https://planetarymaps.usgs.gov/cgi-bin/mapserv?map=/maps/pluto/pluto_simp_cyl.map&service=WMS&request=GetCapabilities&version=1.1.1>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: resized and converted to WebP, with unphotographed areas filled in plain grey.
 
 ## Terrain heights
 
@@ -84,6 +89,11 @@ Generated from `src/data/credits.json` by `scripts/build-pages.mjs`. Edit that f
   - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Vesta_Dawn_HAMO_DTM_DLR_Global_48ppd.tif>
   - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
   - Changes: sampled to 2048 x 1024. Not exaggerated.
+- **Pluto New Horizons elevation model**. Real terrain on the 3D globe.
+  - Credit: NASA / Johns Hopkins University Applied Physics Laboratory / Southwest Research Institute / Lunar and Planetary Institute, served by USGS Astrogeology
+  - Source: <https://asc-pds-services.s3.us-west-2.amazonaws.com/mosaic/Pluto_NewHorizons_Global_DEM_300m_Jul2017_16bit.tif>
+  - Licence: [NASA media, generally not subject to copyright in the US](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+  - Changes: sampled to 2048 x 1024 and exaggerated by the amount shown on screen. The half of Pluto that was not measured is left smooth.
 
 ## Sky data
 
@@ -97,11 +107,11 @@ Generated from `src/data/credits.json` by `scripts/build-pages.mjs`. Edit that f
   - Source: <https://github.com/ofrohn/d3-celestial>
   - Licence: [BSD 3-Clause](https://github.com/ofrohn/d3-celestial/blob/master/LICENSE)
   - Changes: combined into one file.
-- **JPL small-body orbits**. Paths of the asteroids in the belt view.
+- **JPL small-body orbits**. Paths of the asteroids, Kuiper Belt objects and comets.
   - Credit: NASA / JPL Solar System Dynamics
   - Source: <https://ssd.jpl.nasa.gov/sb/elem_tables.html>
   - Licence: [Data, cited as a source](https://www.nasa.gov/nasa-brand-center/images-and-media/)
-  - Changes: kept those 2 to 4 AU from the Sun among the first 10,000 numbered, and packed into one small file.
+  - Changes: kept asteroids averaging 2 to 4 AU from the Sun among the first 10,000 numbered, every numbered object averaging 30 to 150 AU, and comets whose far point is 5,000 to 100,000 AU out, then packed into small files.
 
 ## Places
 

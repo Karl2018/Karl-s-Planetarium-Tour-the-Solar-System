@@ -308,5 +308,67 @@
       "origin": "Roman festival held on December 21 in honor of the goddess Angerona.",
       "link": "http://planetarynames.wr.usgs.gov/Feature/14911"
     }
+  },
+  "pluto": {
+    "Tombaugh Regio": {
+      "lat": 7.62,
+      "lon360": 183.22,
+      "ptLon": -176.78,
+      "ptLat": 7.62,
+      "diameterKm": 2300,
+      "type": "Regio, regiones",
+      "origin": "Clyde William; American astronomer, discoverer of Pluto (1906–1997).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15668"
+    },
+    "Sputnik Planitia": {
+      "lat": 19.51,
+      "lon360": 178.69,
+      "ptLon": 178.69,
+      "ptLat": 19.51,
+      "diameterKm": 1492,
+      "type": "Planitia, planitiae",
+      "origin": "Soviet Union's Sputnik 1 (literally Satellite 1), the first human-built satellite of the Earth (1957).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15669"
+    },
+    "Hillary Montes": {
+      "lat": 3.26,
+      "lon360": 169.58,
+      "ptLon": 169.58,
+      "ptLat": 3.26,
+      "diameterKm": 388,
+      "type": "Mons, montes",
+      "origin": "Edmund; New Zealand mountaineer (1919–2008).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15671"
+    },
+    "Tenzing Montes": {
+      "lat": -15.61,
+      "lon360": 177.38,
+      "ptLon": 177.38,
+      "ptLat": -15.61,
+      "diameterKm": 283,
+      "type": "Mons, montes",
+      "origin": "Tenzing Norgay; Nepalese (Sherpa) mountaineer (1914–1986).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15670"
+    },
+    "Wright Mons": {
+      "lat": -21.36,
+      "lon360": 173.24,
+      "ptLon": 173.24,
+      "ptLat": -21.36,
+      "diameterKm": 165,
+      "type": "Mons, montes",
+      "origin": "Orville (1871–1948) and Wilbur (1867–1912), brothers, U.S. aviation pioneers who invented, built, and flew in 1903 the world’s first successful powered heavier-than-air flying machine (airplane) with a pilot aboard.",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15835"
+    },
+    "Burney": {
+      "lat": 45.68,
+      "lon360": 133.79,
+      "ptLon": 133.79,
+      "ptLat": 45.68,
+      "diameterKm": 296,
+      "type": "Crater, craters",
+      "origin": "Venetia; British schoolgirl, who suggested in 1930 the name “Pluto” for Tombaugh’s newly discovered planet (1918–2009).",
+      "link": "http://planetarynames.wr.usgs.gov/Feature/15680"
+    }
   }
 }

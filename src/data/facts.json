@@ -547,5 +547,121 @@
       "text": "Neptune is not really deep blue. The famous 1989 images were adjusted to show clouds, and it looks much more like Uranus.",
       "source": "https://science.nasa.gov/neptune/facts/"
     }
+  },
+  "kuiper-belt": {
+    "name": "Kuiper Belt",
+    "position": "Beyond Neptune",
+    "physical": {
+      "equatorialRadiusKm": 1188.3,
+      "polarRadiusKm": 1188.3,
+      "axialTiltDeg": 119.51,
+      "rotationHours": 153.2928,
+      "source": "https://nssdc.gsfc.nasa.gov/planetary/factsheet/plutofact.html"
+    },
+    "figures": [
+      {
+        "label": "Where it is",
+        "value": "About 30 to 50 times as far from the Sun as Earth",
+        "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+      },
+      {
+        "label": "Total mass",
+        "value": "No more than about 10% of Earth's",
+        "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+      },
+      {
+        "label": "Largest member",
+        "value": "Pluto, a dwarf planet 2,377 km across",
+        "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      },
+      {
+        "label": "Year on Pluto",
+        "value": "248 Earth years",
+        "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      },
+      {
+        "label": "Day on Pluto",
+        "value": "153 hours, over 6 Earth days",
+        "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      },
+      {
+        "label": "Temperature on Pluto",
+        "value": "About -232 °C on average",
+        "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It may hold hundreds of thousands of icy objects more than 100 km wide.",
+        "source": "https://science.nasa.gov/solar-system/kuiper-belt/facts/"
+      },
+      {
+        "text": "Pluto was the first one found, in 1930. It was reclassified as a dwarf planet in 2006.",
+        "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      },
+      {
+        "text": "Pluto's largest moon, Charon, is about half as wide as Pluto itself.",
+        "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Pluto was named by an 11-year-old girl. Venetia Burney, from Oxford, suggested it over breakfast in 1930.",
+      "source": "https://science.nasa.gov/dwarf-planets/pluto/facts/"
+    }
+  },
+  "oort-cloud": {
+    "name": "Oort Cloud",
+    "position": "The edge of the solar system",
+    "physical": null,
+    "figures": [
+      {
+        "label": "Inner edge",
+        "value": "Thought to be 2,000 to 5,000 times Earth's distance from the Sun",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "label": "Outer edge",
+        "value": "Somewhere between 10,000 and 100,000 times",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "label": "Icy bodies",
+        "value": "Perhaps hundreds of billions, even trillions",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "label": "Sunlight reaches it in",
+        "value": "10 to 28 days",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "label": "Sunlight leaves it after",
+        "value": "Perhaps as much as a year and a half",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "label": "Named after",
+        "value": "Jan Oort, who proposed it in 1950",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      }
+    ],
+    "facts": [
+      {
+        "text": "It is a theory, proposed to explain why long-period comets fall towards the Sun from every direction.",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "text": "Voyager 1 covers about 1.6 million km a day, yet it will not get there for about 300 years.",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      },
+      {
+        "text": "It may stretch a quarter to halfway to the next star.",
+        "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+      }
+    ],
+    "surprise": {
+      "text": "Comet Siding Spring passed very close to Mars in 2014. It will not be back for about 740,000 years.",
+      "source": "https://science.nasa.gov/solar-system/oort-cloud/facts/"
+    }
   }
 }

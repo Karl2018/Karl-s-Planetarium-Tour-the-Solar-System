@@ -20,6 +20,7 @@ const FILES = {
   'jupiter.jpg': wms('jupiter/jupiter', 'CASSINI', 4096),
   'ceres.png': wms('asteroid_belt/ceres', 'Ceres_FC_global', 4096, 'png'),
   'vesta.png': wms('asteroid_belt/vesta', 'Dawn_HAMO_global', 4096, 'png'),
+  'pluto.png': wms('pluto/pluto', 'NEWHORIZONS_PLUTO_MOSAIC', 4096, 'png'),
   'venus-clouds.jpg': sss('4k_venus_atmosphere.jpg'),
   'saturn.jpg': sss('8k_saturn.jpg'),
   'saturn-ring.png': sss('8k_saturn_ring_alpha.png'),
@@ -33,7 +34,9 @@ const FILES = {
   'MARS.kmz': gaz('MARS'),
   'CERES.kmz': gaz('CERES'),
   'VESTA.kmz': gaz('VESTA'),
-  // 102 MB: orbits of every numbered asteroid. Only the first 10,000 are used.
+  'PLUTO.kmz': gaz('PLUTO'),
+  'comets.txt': 'https://ssd.jpl.nasa.gov/dat/ELEMENTS.COMET',
+  // 102 MB: orbits of every numbered asteroid. The first 10,000 and those beyond Neptune are used.
   'asteroids.txt': 'https://ssd.jpl.nasa.gov/dat/ELEMENTS.NUMBR',
   'ne_elevation.json': ne('ne_10m_geography_regions_elevation_points.geojson'),
   'ne_points.json': ne('ne_10m_geography_regions_points.geojson'),

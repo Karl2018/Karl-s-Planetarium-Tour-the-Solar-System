@@ -4,8 +4,9 @@ import { SkyView, type Star } from './sky/SkyView';
 import { SkyUi } from './sky/SkyUi';
 import { SpaceView } from './planets/SpaceView';
 import { PlanetUi } from './planets/PlanetUi';
-import { isPlanet, isGasOrIce, LAYERS, planetFacts, scaleNote, type Feature, type MapLayer, type PlanetId } from './planets/config';
+import { hasMap, isPlanet, isGasOrIce, LAYERS, planetFacts, scaleNote, type Feature, type MapLayer, type PlanetId } from './planets/config';
 import { asset, loadBlob, textureUrl } from './planets/textures';
+import { distanceWords } from './astro/orbits';
 import { MapView } from './map/MapView';
 import { STOPS, Tour } from './tour/Tour';
 import { attachGestures } from './ui/gestures';
@@ -211,21 +212,23 @@ export class App {
 
   // --- planets --------------------------------------------------------------
 
-  private arrive(id: PlanetId, fly: boolean, layer = this.firstLayer(id)) {
+  private arrive(id: PlanetId, fly: boolean, wanted?: MapLayer) {
+    if (!hasMap(id)) this.setView('globe');
+    const layer = wanted ?? this.firstLayer(id);
     this.ui.show(id, layer, caption(id, layer));
     this.space.spinning = true;
     this.map.cloudMap = isGasOrIce(id);
     this.measure();
     this.space.prepare(id, layer);
     this.space.goTo(id, fly);
-    if (this.ui.view === 'map') this.map.reset();
+    if (this.ui.view === 'map') this.openMap();
     this.setUrl(id);
     announce(`${planetFacts(id).name}. ${caption(id, layer)}`);
     const next = STOPS[STOPS.findIndex((s) => s.planet === id) + 1];
     return this.setLayer(layer).then(() => { if (this.tour.active && next) this.space.preload(next.planet); });
   }
 
-  /** The belt overview has no flat map, so the map view opens on Ceres. */
+  /** Overviews have no flat map, so the map view opens on Ceres or Pluto. */
   private firstLayer(id: PlanetId) { return LAYERS[id].find((l) => !(l.overview && this.ui.view === 'map'))!; }
 
   private async setLayer(layer: MapLayer) {
@@ -267,16 +270,19 @@ export class App {
   }
 
   private setView(view: 'globe' | 'map') {
-    if (this.ui.view === view) return;
+    if (this.ui.view === view || (view === 'map' && !hasMap(this.ui.planet))) return;
     this.ui.view = view;
     document.body.dataset.view = view;
     this.measure();
-    if (view === 'map') this.map.reset();
+    if (view === 'map') this.openMap();
     else this.map.setImage(null); // free the memory
     this.setUrl(this.ui.planet);
     announce(view === 'map' ? 'Flat map' : 'Globe');
     this.setLayer(view === 'map' && this.ui.layer.overview ? this.firstLayer(this.ui.planet) : this.ui.layer);
   }
+
+  /** Pluto's heart lies across the edge of its map, so open that one half way round. */
+  private openMap() { this.map.reset(this.ui.planet === 'kuiper-belt' ? 180 : 0); }
 
   private openFeature(f: Feature) {
     const home = f.layer ? LAYERS[this.ui.planet].find((l) => l.id === f.layer)! : this.ui.layer.markers ? this.ui.layer : LAYERS[this.ui.planet][0];
@@ -319,6 +325,17 @@ export class App {
     if (this.ui.view === 'map') this.map.resize(innerWidth, innerHeight, inset);
   }
 
+  /** The distance counter that runs while the view pulls back to the Oort Cloud. */
+  private showReach() {
+    const reach = this.space.reach, box = $('reach');
+    box.hidden = !reach || this.ui.planet !== 'oort-cloud';
+    if (box.hidden) return;
+    const w = distanceWords(reach!);
+    if (box.dataset.now === w.au) return;
+    box.dataset.now = w.au;
+    box.replaceChildren(h('strong', {}, w.au), h('span', {}, `Sunlight takes ${w.light} to get this far`));
+  }
+
   private frame(dt: number, time: number) {
     if (this.mode === 'sky') {
       this.sky.update(dt, time, this.renderer.getPixelRatio());
@@ -331,6 +348,7 @@ export class App {
       return;
     }
     this.space.update(dt, this.renderer.getPixelRatio());
+    this.showReach();
     this.tour.update(dt);
     this.renderer.render(this.space.scene, this.space.camera);
     const ready = !('lift' in document.body.dataset) && (!this.space.flying || this.ui.selected);

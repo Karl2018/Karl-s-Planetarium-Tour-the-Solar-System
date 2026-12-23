@@ -4,18 +4,21 @@ import { reducedMotion } from '../ui/dom';
 import { lonLatToVector } from '../map/coords';
 import { ATMOSPHERE, LAYERS, planetFacts, PLANETS, reliefOf, type MapLayer, type PlanetId } from './config';
 import { asset, globeTexture, heightAt, heightField, loadBlob, reliefUrl, small, textureUrl, type HeightField } from './textures';
-import { Belt, OVERVIEW_RADIUS } from './Belt';
+import { ASTEROID_BELT, Belt, KUIPER_BELT, OVERVIEW_RADIUS, type Zone } from './Belt';
+import { Oort } from './Oort';
 
 const RAD = Math.PI / 180;
 const FOV = 40;
 const ARRIVAL_AZ = 0.5;
 /** Longitude facing the visitor on arrival. */
-const OPENING_LON: Record<PlanetId, number> = { mercury: 175, venus: 5, earth: -10, mars: -95, 'asteroid-belt': -100, jupiter: 118, saturn: -15, uranus: 0, neptune: 22 };
+const OPENING_LON: Record<PlanetId, number> = { mercury: 175, venus: 5, earth: -10, mars: -95, 'asteroid-belt': -100, jupiter: 118, saturn: -15, uranus: 0, neptune: 22, 'kuiper-belt': 176, 'oort-cloud': 0 };
 /** Distances covered by the ring texture, in km from Saturn's centre (checked against the Cassini Division). */
 const RING_KM = [70280, 140730];
 
 /** Radii are compressed (square root of true size) so every planet is visible. */
-export const displayRadius = (id: PlanetId) => squash(planetFacts(id).physical.equatorialRadiusKm);
+export const displayRadius = (id: PlanetId) => squash(size(id).equatorialRadiusKm);
+/** The Oort Cloud is not one body, so its globe is a stand-in that is never shown. */
+const size = (id: PlanetId) => planetFacts(id).physical ?? { equatorialRadiusKm: 1, polarRadiusKm: 1, axialTiltDeg: 0 };
 function squash(km: number) { return Math.sqrt(km / 6378.137); }
 
 /**
@@ -58,7 +61,8 @@ export class SpaceView {
   private fill = new THREE.DirectionalLight('#9fb8e8', 0.42);
   /** Direction of the Sun. It stays put while the visitor looks round a planet. */
   private sun = { az: -0.5, el: 0.42, toAz: -0.5 };
-  private belt = new Belt();
+  private oort = new Oort();
+  private zones: Partial<Record<PlanetId, Zone>> = { 'asteroid-belt': new Belt(ASTEROID_BELT), 'kuiper-belt': new Belt(KUIPER_BELT), 'oort-cloud': this.oort };
   private width = 1;
   private height = 1;
   /** Screen edges covered by panels, in pixels; the planet is centred in what is left. */
@@ -75,16 +79,16 @@ export class SpaceView {
     let x = 0;
     PLANETS.forEach((id, i) => {
       const radius = displayRadius(id);
-      // The belt's overview reaches past Jupiter's orbit, so it needs more room.
-      const room = (p: PlanetId) => (p === 'asteroid-belt' ? 14 : displayRadius(p));
+      // Overviews are bigger than any planet, so they need more room.
+      const room = (p: PlanetId) => (this.zones[p] ? 14 : displayRadius(p));
       x += (i ? room(PLANETS[i - 1]) : 0) + room(id) + 16;
       this.planets[id] = this.makePlanet(id, radius, new THREE.Vector3(x, Math.sin(i * 1.7) * 2.5, Math.cos(i * 2.1) * 7));
     });
-    this.planets['asteroid-belt'].root.add(this.belt.overview, this.belt.rocks);
+    for (const [id, z] of Object.entries(this.zones)) this.planets[id as PlanetId].root.add(z.overview, z.rocks);
   }
 
   private makePlanet(id: PlanetId, radius: number, position: THREE.Vector3): Planet {
-    const p = planetFacts(id).physical;
+    const p = size(id);
     const root = new THREE.Group();
     root.position.copy(position);
     const tilt = new THREE.Group();
@@ -184,7 +188,7 @@ export class SpaceView {
     this.recent = [id, ...this.recent.filter((x) => x !== id)];
     if (p.layer === layer) { onProgress(1); this.showWorld(p, layer); return; }
     if (layer.overview) {
-      await this.belt.load(onProgress);
+      await this.zones[id]!.load(onProgress);
       if (this.wanted === layer) this.showWorld(p, layer);
       return;
     }
@@ -235,27 +239,31 @@ export class SpaceView {
     p.heights = null;
   }
 
-  /** Choose which world the belt shows before flying there. */
+  /** Choose which world a belt shows before flying there. */
   prepare(id: PlanetId, layer: MapLayer) {
     const p = this.planets[id];
-    if (id !== 'asteroid-belt') return;
+    if (!this.zones[id]) return;
+    if (id === 'oort-cloud') this.oort.restart();
     if (layer.body && p.layer !== layer) { this.clear(p); p.globe.material.color.set('#2a3444'); p.layer = null; }
     this.showWorld(p, layer);
   }
 
-  /** In the belt, swap between the overview, Ceres and Vesta. */
+  /** In a belt, swap between the overview and the worlds inside it. */
   private showWorld(p: Planet, layer: MapLayer) {
-    if (p.id !== 'asteroid-belt') return;
-    this.belt.overview.visible = !!layer.overview;
-    this.belt.rocks.visible = p.spinner.visible = !layer.overview;
+    const zone = this.zones[p.id];
+    if (!zone) return;
+    zone.overview.visible = !!layer.overview;
+    zone.rocks.visible = p.spinner.visible = !layer.overview;
     p.radius = layer.body ? squash(layer.body.radiusKm) : OVERVIEW_RADIUS;
     if (layer.body) {
       p.spinner.scale.set(p.radius, p.radius * layer.body.flattening, p.radius);
       p.tilt.rotation.z = -layer.body.tilt * RAD;
-      this.belt.rocks.scale.setScalar(p.radius);
+      zone.rocks.scale.setScalar(p.radius);
     }
   }
-  private get overview() { return this.focus === 'asteroid-belt' && this.belt.overview.visible; }
+  private get overview() { return !!this.zones[this.focus]?.overview.visible; }
+  /** How far from the Sun the view reaches, in AU, while the Oort Cloud is on show. */
+  get reach() { return this.focus === 'oort-cloud' ? this.oort.span : null; }
 
   /** Fly in from further out, past the drifting rocks. */
   approach() {
@@ -271,7 +279,7 @@ export class SpaceView {
   /** Quietly download the next planet's map while the visitor reads. */
   preload(id: PlanetId) {
     const l = LAYERS[id][0];
-    const urls = l.overview ? [asset('data/belt.bin')] : [textureUrl(l), ...(l.relief ? [reliefUrl(l.relief, 'normal'), reliefUrl(l.relief, 'height')] : [])];
+    const urls = l.overview ? this.zones[id]!.files.map(asset) : [textureUrl(l), ...(l.relief ? [reliefUrl(l.relief, 'normal'), reliefUrl(l.relief, 'height')] : [])];
     for (const u of urls) loadBlob(u).catch(() => { /* retried on arrival */ });
   }
 
@@ -297,9 +305,15 @@ export class SpaceView {
     const same = this.focus === id;
     this.leaving = this.focus;
     this.focus = id;
+    this.drifting = true;
     // Arrive with a well-known feature facing the camera.
-    if (!same || !fly) this.planets[id].spinner.rotation.y = ARRIVAL_AZ - (OPENING_LON[id] + 90) * RAD;
-    const to: Orbit = { target: this.planets[id].root.position.clone(), az: ARRIVAL_AZ, el: id === 'saturn' ? 0.32 : id === 'asteroid-belt' && this.belt.overview.visible ? 0.55 : 0.16, dist: this.fitDistance(id) };
+    if (!same || !fly) {
+      // Pluto leans so far that the camera has to be allowed for in its own tilted frame.
+      const c = new THREE.Vector3(Math.sin(ARRIVAL_AZ) * Math.cos(0.16), Math.sin(0.16), Math.cos(ARRIVAL_AZ) * Math.cos(0.16)).applyAxisAngle(new THREE.Vector3(0, 0, 1), -this.planets[id].tilt.rotation.z);
+      const az = id === 'kuiper-belt' ? Math.atan2(c.x, c.z) : ARRIVAL_AZ;
+      this.planets[id].spinner.rotation.y = az - (OPENING_LON[id] + 90) * RAD;
+    }
+    const to: Orbit = { target: this.planets[id].root.position.clone(), az: ARRIVAL_AZ, el: id === 'saturn' ? 0.32 : this.overview ? 0.55 : 0.16, dist: this.fitDistance(id) };
     this.sun.toAz = ARRIVAL_AZ - 1;
     if (!fly || reducedMotion.matches) {
       this.flight = null;
@@ -349,6 +363,8 @@ export class SpaceView {
 
   /** The visitor takes over: stop any flight, keeping the planet in focus centred. */
   private takeControl() {
+    this.oort.hold();
+    this.drifting = false;
     if (!this.flight) return;
     const done = this.flight.done;
     this.flight = null;
@@ -369,12 +385,15 @@ export class SpaceView {
   zoom(factor: number) {
     this.takeControl();
     const r = this.planets[this.focus].radius;
+    if (this.reach) { this.oort.zoom(factor); return; }
     if (this.overview) { this.orbit.dist = clamp(this.orbit.dist / factor, 1.5, this.fitDistance(this.focus) * 1.8); return; }
     const height = (this.orbit.dist - r) / factor;
     this.orbit.dist = r + clamp(height, r * 0.25, this.fitDistance(this.focus) * 2.2 - r);
   }
 
-  get flying() { return !!this.flight; }
+  get flying() { return !!this.flight || (this.focus === 'oort-cloud' && this.oort.moving); }
+  /** The view of the Oort Cloud turns slowly until the visitor moves it. */
+  private drifting = true;
 
   update(dt: number, pixelRatio: number) {
     if (this.flight) {
@@ -390,7 +409,9 @@ export class SpaceView {
     }
     if (this.spinning && !reducedMotion.matches) {
       const p = this.planets[this.focus];
-      p.spinner.rotation.y += dt * 0.035 * poleAndSpin(planetFacts(this.focus).physical.axialTiltDeg).spin;
+      // On the worlds in the belts, map north is the pole they spin around.
+      p.spinner.rotation.y += dt * 0.035 * (this.zones[this.focus] ? 1 : poleAndSpin(size(this.focus).axialTiltDeg).spin);
+      if (this.reach && this.drifting && !this.flight) this.orbit.az += dt * 0.03;
     }
 
     // Neighbours are only drawn in flight, so they never peek in behind the planet on show.
@@ -419,10 +440,11 @@ export class SpaceView {
       this.ringUniforms.uCentre.value.copy(saturn.root.position);
       this.ringUniforms.uPole.value.set(0, 1, 0).applyQuaternion(saturn.tilt.quaternion);
     }
-    const home = this.planets['asteroid-belt'].root;
-    if (home.visible) {
-      this.belt.textScale = (2 * Math.tan((FOV / 2) * RAD)) / this.height;
-      this.belt.update(dt, (this.height * pixelRatio) / 2 / Math.tan((FOV / 2) * RAD), cam.position.clone().sub(home.position));
+    for (const [id, zone] of Object.entries(this.zones)) {
+      const home = this.planets[id as PlanetId].root;
+      if (!home.visible) continue;
+      zone.textScale = (2 * Math.tan((FOV / 2) * RAD)) / this.height;
+      zone.update(dt, (this.height * pixelRatio) / 2 / Math.tan((FOV / 2) * RAD), cam.position.clone().sub(home.position), !this.flight);
     }
     this.light.target.position.copy(target);
     this.light.target.updateMatrixWorld();

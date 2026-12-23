@@ -10,8 +10,8 @@ import { lonLatToUv, lonLatToVector, uvToLonLat, wrapLon } from '../src/map/coor
 const lonGap = (a: number, b: number) => Math.abs(wrapLon(a - b));
 
 describe('markers match the USGS Gazetteer', () => {
-  for (const planet of ['mercury', 'venus', 'mars', 'ceres', 'vesta'] as const) {
-    const markers = planet === 'ceres' || planet === 'vesta' ? features['asteroid-belt'].filter((f) => f.layer === planet) : features[planet];
+  for (const planet of ['mercury', 'venus', 'mars', 'ceres', 'vesta', 'pluto'] as const) {
+    const markers = planet === 'ceres' || planet === 'vesta' ? features['asteroid-belt'].filter((f) => f.layer === planet) : planet === 'pluto' ? features['kuiper-belt'] : features[planet];
     const reference = gazetteer[planet] as Record<string, { lat: number; lon360: number; ptLon: number }>;
     it(`${planet} has a sensible number of markers`, () => {
       expect(markers.length).toBeGreaterThanOrEqual(planet === 'vesta' ? 4 : 5);
@@ -59,7 +59,7 @@ describe('coordinate conversion', () => {
   it('puts globe markers on the same texture pixel as flat-map markers', () => {
     // Raycast the real sphere geometry and read the texture coordinate under each marker.
     const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 128, 96));
-    for (const f of Object.values(features).flat()) {
+    for (const f of Object.values(features).flat() as { name: string; lat: number; lon: number }[]) {
       const n = new THREE.Vector3(...lonLatToVector(f.lon, f.lat));
       const hit = new THREE.Raycaster(n.clone().multiplyScalar(2), n.clone().negate()).intersectObject(mesh)[0];
       const flat = lonLatToUv(f.lon, f.lat);
@@ -73,11 +73,12 @@ describe('content', () => {
   it('every fact, figure and marker has a source link', () => {
     for (const p of Object.values(facts)) {
       expect(p.facts).toHaveLength(3);
-      for (const item of [...p.facts, ...p.figures, p.surprise, p.physical]) expect(item.source).toMatch(/^https:\/\//);
+      for (const item of [...p.facts, ...p.figures, p.surprise, ...(p.physical ? [p.physical] : [])]) expect(item.source).toMatch(/^https:\/\//);
     }
     for (const f of Object.values(features).flat()) expect(f.source).toMatch(/^https:\/\//);
   });
-  it('the tour visits all eight planets and the belt in order', () => {
+  it('the tour visits every planet and belt in order, ending at the Oort Cloud', () => {
+    expect(tour.stops).toHaveLength(11);
     expect(tour.stops.map((s) => s.planet)).toEqual(Object.keys(facts));
   });
 });

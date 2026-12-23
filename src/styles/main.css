@@ -119,7 +119,7 @@ input[type="datetime-local"] {
 
 /* --- which controls belong to which mode --- */
 body:not([data-mode="sky"]) :is(#sky-labels, #sky-bar) { display: none; }
-body[data-mode="sky"] :is(#markers, #facts, #planet-bar, #map-label) { display: none; }
+body[data-mode="sky"] :is(#markers, #facts, #planet-bar, #map-label, #reach) { display: none; }
 
 /* --- planets --- */
 #fade { position: fixed; inset: 0; z-index: 5; background: #02040a; opacity: 0; pointer-events: none; transition: opacity 0.7s; }
@@ -211,3 +211,12 @@ body[data-mode="planet"] .notice { z-index: 21; left: var(--gap); transform: non
   body[data-mode="planet"] .notice { left: 8px; max-width: none; bottom: calc(var(--covered, 50dvh) + 10px); }
   .map-label { top: 104px; }
 }
+
+/* --- distance counter for the Oort Cloud --- */
+.reach { position: fixed; z-index: 4; left: var(--gap); top: 134px; display: grid; gap: 2px; font-variant-numeric: tabular-nums; text-shadow: 0 0 10px #02050a, 0 0 4px #02050a; pointer-events: none; }
+.reach[hidden] { display: none; }
+.reach strong { font-size: 1.7rem; line-height: 1.1; font-weight: 650; }
+.reach span { font-size: 0.92rem; color: var(--soft); }
+@media (max-width: 760px) { .reach { top: 142px; } .reach strong { font-size: 1.3rem; } .reach span { font-size: 0.84rem; } }
+/* The Oort Cloud has one view, so outside the tour there is nothing to put in the bar. */
+.bar .views:empty, #planet-bar:has(.views:empty):not(:has(.tour:not([hidden]))) { display: none; }

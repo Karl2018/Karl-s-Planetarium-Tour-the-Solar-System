@@ -1,6 +1,6 @@
 # Belfast Night Sky Tour
 
-An interactive planetarium. It shows the real sky above Belfast (54.597° N, 5.930° W) at any moment, then takes visitors on a guided 3D tour of the eight planets and the asteroid belt, with globes and flat maps.
+An interactive planetarium. It shows the real sky above Belfast (54.597° N, 5.930° W) at any moment, then takes visitors on a guided 3D tour of the eight planets, the asteroid belt, the Kuiper Belt with Pluto, and the Oort Cloud, with globes and flat maps.
 
 It is a static site built with Vite, TypeScript and Three.js. There is no backend, there are no API keys, and the running site makes no requests to other websites.
 
@@ -52,9 +52,11 @@ For example, to change the first caption and slow the tour down, edit `src/data/
 }
 ```
 
-Keep all nine stops in the list. The asteroid belt stop also has `halfway`, the world it moves on to, and `worlds`, a caption for each. `npm test` fails if a stop or a source is missing.
+Keep all eleven stops in the list. The two belt stops also have `halfway`, the world it moves on to, and `worlds`, a caption for each. `npm test` fails if a stop or a source is missing.
 
-Markers in the asteroid belt also need `"layer": "ceres"` or `"vesta"`.
+Markers in the belts also need `"layer"`: `"ceres"`, `"vesta"` or `"pluto"`.
+
+The dots in the Oort Cloud are an illustration, because nothing has been seen there directly. Keep the wording that says so.
 
 Marker longitudes run from -180 to 180 and are **positive to the east** on every planet. Many published maps use 0 to 360 east, or count west, so convert first: Olympus Mons is 226.2° E, which is -133.8 here. Markers from the USGS Gazetteer are checked against `tests/fixtures/gazetteer.json`.
 

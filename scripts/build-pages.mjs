@@ -51,29 +51,31 @@ const out = async (path, html) => { await mkdir(`public/${path}`, { recursive: t
 for (const [i, id] of ids.entries()) {
   const p = facts[id];
   const gas = ['jupiter', 'saturn', 'uranus', 'neptune'].includes(id);
-  const the = id === 'asteroid-belt' ? 'the asteroid belt' : p.name;
+  const zone = { 'asteroid-belt': 'the asteroid belt', 'kuiper-belt': 'the Kuiper Belt', 'oort-cloud': 'the Oort Cloud' }[id];
+  const the = zone ?? p.name;
+  const map = id !== 'oort-cloud'; // there is nothing there to map
   const caption = tour.stops.find((s) => s.planet === id).caption;
   const near = [ids[i - 1], ids[i + 1]].map((n, k) => (n ? `<a href="../${n}/">${k ? 'Next' : 'Previous'}: ${facts[n].name}</a>` : '<span></span>'));
   await out(`planets/${id}/`, page({
     path: `planets/${id}/`,
-    title: `${p.name}: facts, map and 3D globe | Belfast Night Sky Tour`,
-    description: `${p.name}, the ${p.position.toLowerCase()}. ${p.facts[0].text}`,
+    title: `${p.name}: facts${map ? ', map and 3D globe' : ' and 3D view'} | Belfast Night Sky Tour`,
+    description: `${zone ? `${p.name}: ${p.position[0].toLowerCase()}${p.position.slice(1)}` : `${p.name}, the ${p.position.toLowerCase()}`}. ${p.facts[0].text}`,
     image: `images/${id}.jpg`,
     body: () => `<article>
 <p class="lead-in">${p.position}</p>
 <h1>${p.name}</h1>
 <p class="lead">${esc(caption)}</p>
 <img src="../../images/${id}.jpg" width="1200" height="630" alt="${the} as shown in the 3D view${gas ? ', with its cloud tops' : ''}">
-<p><a class="button" href="../../?planet=${id}">Explore ${the} in 3D</a> <a class="button quiet" href="../../?planet=${id}&amp;view=map">Open the flat map</a></p>
+<p><a class="button" href="../../?planet=${id}">Explore ${the} in 3D</a>${map ? ` <a class="button quiet" href="../../?planet=${id}&amp;view=map">Open the flat map</a>` : ''}</p>
 <h2>Key facts</h2>
 <ul>${p.facts.map((f) => `<li>${esc(f.text)} ${src(f.source)}</li>`).join('\n')}</ul>
 <h2>You might not expect</h2>
 <p>${esc(p.surprise.text)} ${src(p.surprise.source)}</p>
 <h2>${p.name} in numbers</h2>
 <table><tbody>${p.figures.map((f) => `<tr><th scope="row">${esc(f.label)}</th><td>${esc(f.value)}</td><td>${src(f.source)}</td></tr>`).join('\n')}</tbody></table>
-<h2>${gas ? 'Features in the clouds' : 'Places to find on the map'}</h2>
+${map ? `<h2>${gas ? 'Features in the clouds' : 'Places to find on the map'}</h2>` : '<p>The cloud has not been seen directly, so the dots in the 3D view are an illustration. The comet paths and planet orbits in it are real.</p>'}
 ${gas ? `<p>${p.name} has no solid surface, so its map shows the cloud tops. Storms and clouds move, so positions are only a guide.</p>` : ''}
-<dl>${features[id].map((f) => `<dt>${esc(f.name)}${f.layer ? `, on ${f.layer[0].toUpperCase()}${f.layer.slice(1)}` : ''}</dt><dd>${esc(f.text)} ${f.placement ? esc(f.placement) : `<span class="soft">${coords(f)}</span>`} ${src(f.source)}</dd>`).join('\n')}</dl>
+${map ? `<dl>${features[id].map((f) => `<dt>${esc(f.name)}${f.layer ? `, on ${f.layer[0].toUpperCase()}${f.layer.slice(1)}` : ''}</dt><dd>${esc(f.text)} ${f.placement ? esc(f.placement) : `<span class="soft">${coords(f)}</span>`} ${src(f.source)}</dd>`).join('\n')}</dl>` : ''}
 </article>
 <nav class="near" aria-label="Neighbouring planets">${near.join('')}</nav>`,
   }));
@@ -81,11 +83,11 @@ ${gas ? `<p>${p.name} has no solid surface, so its map shows the cloud tops. Sto
 
 await out('planets/', page({
   path: 'planets/',
-  title: 'Planets and the asteroid belt | Belfast Night Sky Tour',
-  description: 'Short, sourced guides to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune, and the asteroid belt, each with a 3D globe and a map to explore.',
+  title: 'Planets, belts and the Oort Cloud | Belfast Night Sky Tour',
+  description: 'Short, sourced guides to Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus and Neptune, plus the asteroid belt, Pluto and the Oort Cloud, each with a 3D view to explore.',
   image: 'og-image.jpg',
-  body: () => `<h1>Planets and the asteroid belt</h1>
-<p class="lead">In order from the Sun. Each guide links to a 3D globe and a flat map.</p>
+  body: () => `<h1>Planets, belts and the Oort Cloud</h1>
+<p class="lead">In order from the Sun. Each guide links to its 3D view.</p>
 <ul class="cards">${ids.map((id) => `<li><a href="${id}/"><img src="../images/${id}.jpg" width="1200" height="630" alt="" loading="lazy"><strong>${facts[id].name}</strong></a><p>${esc(tour.stops.find((s) => s.planet === id).caption)}</p></li>`).join('\n')}</ul>`,
 }));
 

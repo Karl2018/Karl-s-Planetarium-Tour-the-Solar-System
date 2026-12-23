@@ -24,21 +24,42 @@ await Promise.all([
   sharp('raw/saturn-ring.png').resize(2048, 4, { fit: 'fill' }).webp({ quality: 90 }).toFile('public/textures/2k/saturn-ring.webp'),
 ]);
 
-// Dawn maps. Parts of Vesta's far north were never lit during the mission: no image there, so plain grey.
-await Promise.all(['ceres', 'vesta'].flatMap((n) => [[4096, '4k'], [2048, '2k']].map(([w, dir]) =>
-  sharp(`raw/${n}.png`).flatten({ background: '#3a3a3a' }).linear(n === 'vesta' ? 1.35 : 1, 0).resize(w, w / 2).webp({ quality: 74 }).toFile(`public/textures/${dir}/${n}.webp`))));
+// Dawn and New Horizons maps. Pluto's far south was in darkness too. Parts of Vesta's far north were never lit during the mission: no image there, so plain grey.
+await Promise.all(['ceres', 'vesta', 'pluto'].flatMap((n) => [[4096, '4k'], [2048, '2k']].map(([w, dir]) =>
+  sharp(`raw/${n}.png`).flatten({ background: n === 'pluto' ? '#555555' : '#3a3a3a' }).linear(n === 'vesta' ? 1.35 : 1, 0).resize(w, w / 2).webp({ quality: 74 }).toFile(`public/textures/${dir}/${n}.webp`))));
 
 // --- relief: normal maps for shading and height maps for shape ---------------
 // `times` is how much heights are exaggerated; the site shows it on screen.
 const W = 2048, H = 1024;
 const BODIES = {
-  // Mercury's and Ceres's files start at 0 E, not 180 W, so turn them half way round (tests/belt.test.ts checks).
+  // Mercury's, Ceres's and Pluto's files start at 0 E, not 180 W, so turn them half way round (tests/belt.test.ts checks).
   mercury: { km: 2439.7, times: 8, turn: true }, venus: { km: 6051.8, times: 12 }, earth: { km: 6371, times: 15 }, mars: { km: 3389.5, times: 6 },
   // Ceres: heights are from a 470 km sphere, so take off its flattening.
   ceres: { km: 470, times: 2, ellipsoid: [482.1, 445.94], turn: true },
   // Vesta: distances from the centre, so this is its true lumpy shape, not exaggerated.
   vesta: { km: 262, times: 1, fromCentre: true },
+  // Pluto: only one side was measured. The rest is left smooth, and the edge between them is eased.
+  pluto: { km: 1188.3, times: 5, turn: true, smoothGaps: true },
 };
+/** Set unmeasured ground to the average height, easing measured ground down to it over about 5 degrees. */
+function easeGaps(h) {
+  const R = 28, gap = Uint8Array.from(h, (v) => Number(Number.isNaN(v)));
+  let sum = 0, n = 0;
+  for (const v of h) if (!Number.isNaN(v)) { sum += v; n++; }
+  // Distance to the nearest gap, in map pixels, by two passes in each direction.
+  const d = Float32Array.from(gap, (g) => (g ? 0 : R));
+  for (let pass = 0; pass < 2; pass++) {
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      const i = y * W + x;
+      d[i] = Math.min(d[i], d[y * W + ((x + W - 1) % W)] + 1, y ? d[i - W] + 1 : R);
+    }
+    for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) {
+      const i = y * W + x;
+      d[i] = Math.min(d[i], d[y * W + ((x + 1) % W)] + 1, y < H - 1 ? d[i + W] + 1 : R);
+    }
+  }
+  for (let i = 0; i < h.length; i++) { const t = d[i] / R; h[i] = gap[i] ? 0 : (h[i] - sum / n) * t * t * (3 - 2 * t); }
+}
 await mkdir('public/textures/relief', { recursive: true });
 const relief = {};
 await Promise.all(Object.entries(BODIES).map(async ([name, b]) => {
@@ -50,6 +71,7 @@ await Promise.all(Object.entries(BODIES).map(async ([name, b]) => {
     const [a, c] = b.ellipsoid ?? [];
     const base = b.fromCentre ? b.km : a ? (a * c) / Math.hypot(c * Math.cos(lat), a * Math.sin(lat)) - b.km : 0;
     for (let x = 0; x < W; x++) h[y * W + x] = raw[y * W + ((x + (b.turn ? W / 2 : 0)) % W)] - base;
+    if (b.smoothGaps) continue;
     // Unmeasured strips (8% of Venus) join the heights either side with a straight line.
     const known = [];
     for (let x = 0; x < W; x++) if (!Number.isNaN(h[y * W + x])) known.push(x);
@@ -59,6 +81,7 @@ await Promise.all(Object.entries(BODIES).map(async ([name, b]) => {
     });
     if (!known.length) for (let x = 0; x < W; x++) h[y * W + x] = y ? h[(y - 1) * W + x] : 0;
   }
+  if (b.smoothGaps) easeGaps(h);
   const normal = Buffer.alloc(W * H * 3);
   const stepN = (Math.PI * b.km) / H;
   for (let y = 0; y < H; y++) {
@@ -105,6 +128,32 @@ await writeFile('public/data/belt.bin', Buffer.from(Uint16Array.from(orbits).buf
 const kept = (n) => { const c = rows[n - 1].slice(24).trim().split(/\s+/).map(Number); return { a: c[1], e: c[2], i: c[3], w: c[4], node: c[5], M: c[6] }; };
 await writeFile('src/data/belt.json', JSON.stringify({ epochMjd: epoch, count: orbits.length / 7, range: RANGE, ceres: kept(1), vesta: kept(4) }, null, 2) + '\n');
 console.log(`${orbits.length / 7} asteroids`);
+
+// --- beyond Neptune (JPL): every numbered object whose average distance is past Neptune's ---
+const FAR = [[30, 150], [0, 1], [0, 180], [0, 360], [0, 360], [0, 360], [-2, 14]];
+const far = [], worlds = {};
+for (const line of (await readFile('raw/asteroids.txt', 'latin1')).split('\n').slice(2)) {
+  const [ep, ...v] = line.slice(24).trim().split(/\s+/).slice(0, 8).map(Number);
+  if (!(v[0] > 30.07 && v[0] < 150)) continue;
+  // Bring every object to the same date (only Pluto is listed for another).
+  v[5] = (((v[5] + (0.9856076686 / v[0] ** 1.5) * (epoch - ep)) % 360) + 360) % 360;
+  const name = line.slice(7, 24).trim();
+  if (name === 'Pluto' || name === 'Eris') worlds[name.toLowerCase()] = { a: v[0], e: v[1], i: v[2], w: v[3], node: v[4], M: round(v[5], 6) };
+  far.push(...v.map((n, i) => Math.round(Math.min(1, Math.max(0, (n - FAR[i][0]) / (FAR[i][1] - FAR[i][0]))) * 65535)));
+}
+await writeFile('public/data/kuiper.bin', Buffer.from(Uint16Array.from(far).buffer));
+await writeFile('src/data/kuiper.json', JSON.stringify({ epochMjd: epoch, count: far.length / 7, range: FAR, ...worlds }, null, 2) + '\n');
+
+// --- comets (JPL) whose far point is 5,000 to 100,000 AU out: visitors from the Oort Cloud ---
+const comets = [];
+for (const line of (await readFile('raw/comets.txt', 'latin1')).split('\n').slice(2)) {
+  const [, q, e, i, w, node] = line.slice(43).trim().split(/\s+/).map(Number);
+  if (!(e < 1)) continue;
+  const a = q / (1 - e), out = a * (1 + e);
+  if (out >= 5000 && out <= 100000) comets.push([round(a, 1), e, round(i, 2), round(w, 2), round(node, 2)]);
+}
+await writeFile('src/data/comets.json', JSON.stringify(comets) + '\n');
+console.log(`${far.length / 7} objects beyond Neptune, ${comets.length} comets`);
 
 // --- stars (HYG v4.1, CC BY-SA 4.0) -----------------------------------------
 const lines = (await readFile('raw/hyg.csv', 'utf8')).split('\n');

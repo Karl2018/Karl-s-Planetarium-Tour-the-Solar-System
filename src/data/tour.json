@@ -14,6 +14,11 @@
     { "planet": "jupiter", "caption": "Jupiter is the giant of the family. There is no ground here, only cloud above ever deeper gas and liquid." },
     { "planet": "saturn", "caption": "Saturn's rings look solid from here, but they are countless separate pieces in orbit." },
     { "planet": "uranus", "caption": "Uranus rolls around the Sun on its side." },
-    { "planet": "neptune", "caption": "Our last stop is dim, distant and swept by the fastest winds of any planet." }
+    { "planet": "neptune", "caption": "Neptune is dim, distant and swept by the fastest winds of any planet." },
+    { "planet": "kuiper-belt", "caption": "Each dot is a real icy world beyond Neptune, left over from when the planets formed.", "halfway": "pluto",
+      "worlds": {
+        "pluto": "Pluto is the largest world in the Kuiper Belt, with a heart-shaped plain of ice."
+      } },
+    { "planet": "oort-cloud", "caption": "Our last stop is a prediction: a vast shell of icy bodies around the Sun and all its planets. Watch the planets shrink to a dot." }
   ]
 }
